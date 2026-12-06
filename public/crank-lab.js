@@ -35,6 +35,7 @@ for (const button of partButtons) {
    picture.toggleAttribute('hidden', Number(picture.dataset.picture) !== index);
   }
   $('part-heading').textContent = partActions[index];
+  $('part-alt').textContent = button.textContent + '. ' + descriptions[index];
   $('part-description').textContent = descriptions[index];
   const count = exploredParts.size;
   $('part-progress').textContent = count === 5 ? 'Les 5 pièces ont été explorées !' : count + (count === 1 ? ' pièce explorée sur 5' : ' pièces explorées sur 5');

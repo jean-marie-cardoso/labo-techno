@@ -4,13 +4,92 @@
 <section class="hero"><p class="eyebrow">PRODUIRE · STOCKER · ÉCLAIRER</p><h1>La lampe à manivelle</h1><p class="lead">Au refuge, il faut 10 minutes de lumière, la nuit et sans prise. À toi de préparer la lampe et de vérifier si elle tient assez longtemps.</p><p>Ouvre ta fiche. En binôme, échangez les commandes ; chacun garde ses réponses et ses relevés sur papier.</p><nav aria-label="Étapes de la fiche"><a href="#observer">Q1–Q2 · Explorer</a><a href="#essayer">Q3 · Tester</a><a href="#autonomie">Q4 · Chronométrer</a><a href="#expliquer">Q5–Q6 · Expliquer</a></nav></section>
 <section class="panel" id="observer"><span class="step">Q1–Q2</span><h2>Que font les pièces de la lampe ?</h2><p>Explore les cinq pièces. Sur ta feuille de classeur, associe les numéros aux lettres des rôles pour Q1, puis indique les transformations d’énergie pour Q2.</p><div aria-label="Pièce à explorer" class="parts" role="group"><button type="button" data-part="0" aria-pressed="false">Main et manivelle</button><button type="button" data-part="1" aria-pressed="false">Génératrice</button><button type="button" data-part="2" aria-pressed="false">Accumulateur</button><button type="button" data-part="3" aria-pressed="false">Interrupteur</button><button type="button" data-part="4" aria-pressed="false">DEL</button></div>
 <div class="part-card" id="part-card">
-<svg class="part-picture" viewBox="0 0 360 184" aria-hidden="true">
-<g data-picture="-1"><rect x="75" y="65" width="171" height="62" rx="21"/><rect x="231" y="56" width="39" height="80" rx="9" class="part-fill"/><path d="M141 94l-30 47H73m105-76V52h29v13"/></g>
-<g data-picture="0" hidden><path class="part-motion" d="M66 107a48 48 0 1 1 47 47"/><path class="part-motion" d="m120 144-8 10 13 5"/><path d="M109 106h61l55-51h42"/><circle cx="109" cy="106" r="13"/><rect x="260" y="40" width="46" height="30" rx="13" class="part-fill"/><text x="231" y="135">Tourner la poignée</text></g>
-<g data-picture="1" hidden><path class="part-motion" d="M39 88a32 32 0 1 1 29 32m-7-11 7 11 11-7"/><path d="M101 88h38m82 0h62m-62 19h62"/><rect x="139" y="53" width="82" height="71" rx="12" class="part-fill"/><circle cx="180" cy="88" r="18"/><path d="M169 88h22m-11-11v22"/><text x="63" y="155">Rotation</text><text x="283" y="155">Électricité</text></g>
-<g data-picture="2" hidden><rect x="99" y="47" width="153" height="76" rx="12"/><path d="M252 70h13v30h-13"/><rect x="113" y="61" width="31" height="48" rx="4" class="part-fill"/><rect x="153" y="61" width="31" height="48" rx="4" class="part-fill"/><rect x="193" y="61" width="31" height="48" rx="4" class="part-fill"/><text x="180" y="155">Une réserve qui se remplit</text></g>
-<g data-picture="3" hidden><path d="M34 84h27m51 0h27M63 84l43-29M220 84h102"/><circle cx="62" cy="84" r="4"/><circle cx="112" cy="84" r="4"/><circle cx="239" cy="84" r="4"/><circle cx="289" cy="84" r="4"/><text x="86" y="128">Ouvert</text><text x="272" y="128">Fermé</text><text x="86" y="152">Coupé</text><text x="272" y="152">Le courant passe</text></g>
-<g data-picture="4" hidden><path d="M59 76h89m-89 29h89"/><path d="M148 60h39a31 31 0 0 1 0 62h-39z" class="part-fill"/><path class="part-motion" d="M232 66l41-24m-36 48h52m-57 24 41 24"/><text x="86" y="157">Électricité</text><text x="273" y="157">Lumière</text></g>
+<svg class="part-picture" viewBox="0 0 400 230" role="img" aria-labelledby="part-alt">
+<title id="part-alt">Une lampe de poche équipée d’une manivelle</title>
+<defs>
+  <linearGradient id="part-metal" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8fcfb"/><stop offset=".45" stop-color="#bfcece"/><stop offset="1" stop-color="#739491"/></linearGradient>
+  <linearGradient id="part-shell" x2=".3" y2="1"><stop stop-color="#4f837c"/><stop offset=".5" stop-color="#306057"/><stop offset="1" stop-color="#193f3c"/></linearGradient>
+  <linearGradient id="part-glass" x2=".9" y2=".6"><stop stop-color="#fffadf"/><stop offset=".5" stop-color="#ffdc74"/><stop offset="1" stop-color="#eaaa37"/></linearGradient>
+  <radialGradient id="part-glow"><stop stop-color="#ffd657" stop-opacity=".85"/><stop offset="1" stop-color="#ffe8a3" stop-opacity="0"/></radialGradient>
+  <pattern id="part-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".75" fill="#b9cecc"/></pattern>
+  <g id="part-cell" stroke="#264e4c" stroke-width="2.5">
+    <rect x="0" y="0" width="105" height="48" rx="11" fill="url(#part-metal)"/>
+    <rect x="104" y="14" width="7" height="20" rx="2" fill="#708e88"/>
+    <rect x="8" y="7" width="88" height="34" rx="5" fill="#edf3ee"/>
+  </g>
+  <g id="part-circuit" stroke="#406960" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 40V18h32m53 0h36v92H85m-18 0H22V40"/>
+    <path d="M67 95v30m18-22v14"/><text x="54" y="104" fill="#24474b" stroke="none" font-size="15" text-anchor="middle">+</text>
+    <circle cx="55" cy="18" r="4" fill="#e2ece4"/><circle cx="106" cy="18" r="4" fill="#e2ece4"/>
+  </g>
+</defs>
+<rect width="400" height="230" rx="12" fill="#fafcf9"/>
+<rect width="400" height="230" rx="12" fill="url(#part-dots)"/>
+<g data-picture="-1">
+  <ellipse cx="198" cy="179" rx="114" ry="7" fill="#dfebe4"/>
+  <rect x="74" y="88" width="210" height="67" rx="29" fill="url(#part-shell)" class="edge"/>
+  <path d="M109 98h111" stroke="#90b4a9" stroke-width="4" stroke-linecap="round"/>
+  <rect x="244" y="78" width="43" height="86" rx="10" fill="url(#part-metal)" class="edge"/>
+  <ellipse cx="284" cy="121" rx="13" ry="40" fill="#c6e7ea" class="edge"/>
+  <rect x="187" y="81" width="39" height="9" rx="4" fill="#efb741" class="edge"/>
+  <path d="M152 121l-40 44H83" stroke="#163c3b" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <circle cx="152" cy="121" r="11" fill="url(#part-metal)" class="edge"/>
+  <rect x="63" y="157" width="30" height="15" rx="7" fill="#deab4a" class="edge"/>
+</g>
+<g data-picture="0" hidden>
+  <path d="M231 132h95" stroke="#536f70" stroke-width="17"/><path d="M231 127h95" stroke="#bfd0ce" stroke-width="4"/>
+  <ellipse cx="305" cy="132" rx="10" ry="26" fill="url(#part-metal)" class="edge"/>
+  <path d="M233 132l-67-61h-34" stroke="#294d4b" stroke-width="21" fill="none" stroke-linejoin="round"/>
+  <path d="M233 132l-67-61h-34" stroke="#81a59b" stroke-width="12" fill="none" stroke-linejoin="round"/>
+  <circle cx="233" cy="132" r="17" fill="url(#part-metal)" class="edge"/><circle cx="233" cy="132" r="5" fill="#355755"/>
+  <rect x="91" y="55" width="58" height="32" rx="13" fill="#efba50" class="edge"/>
+  <path d="M25 86l24-12 18-21q6-7 15-8l23-1q8 0 8 7t-9 8l-11 2 17 1q8 0 9 7l1 18q-1 8-8 9l-30 4-24 13-21 7z" fill="#edb797" stroke="#835947" stroke-width="2.4"/>
+  <path d="M98 64l13 1m-15 8 16 1m-15 8 14 1" stroke="#ad735a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M158 156q29 44 79 25m-13-3 15 2-6 14" class="motion"/>
+  <text x="95" y="29">Poignée</text><path d="M126 35l8 17" class="leader"/>
+  <text x="318" y="90">Axe</text><path d="M320 95l-7 23" class="leader"/>
+</g>
+<g data-picture="1" hidden>
+  <text x="85" y="34">L’axe tourne</text><path d="M88 43v37" class="leader"/>
+  <rect x="62" y="102" width="163" height="14" rx="6" fill="url(#part-metal)" class="edge"/>
+  <path d="M71 88q-17 19-1 40m-11-3 12 5 1-13" class="motion"/>
+  <rect x="130" y="63" width="150" height="92" rx="29" fill="url(#part-metal)" class="edge"/>
+  <rect x="143" y="76" width="123" height="66" rx="18" fill="#f3f5e9" class="edge"/>
+  <g transform="translate(192 109)"><g class="part-rotor">
+    <path d="M-25-10h25v20h-25z" fill="#b75842"/><path d="M0-10h25v20H0z" fill="#437689"/><circle r="5" fill="#fffdf3" class="edge"/>
+  </g></g>
+  <path d="M154 90q47-22 98 0m-98 38q47 22 98 0" fill="none" stroke="#ba7037" stroke-width="5"/>
+  <path d="M280 94h22q12 0 17-11l7-13h34m-80 51h23q12 0 17 11l7 14h33" fill="none" stroke="#3b716a" stroke-width="4"/>
+  <text x="200" y="189">Génératrice</text><path d="M200 160v10" class="leader"/>
+  <text x="328" y="184" class="smaller">Fils électriques</text><path d="M341 151l-7 17" class="leader"/>
+</g>
+<g data-picture="2" hidden>
+  <text x="90" y="48">Au départ</text><text x="291" y="48">Après recharge</text>
+  <use href="#part-cell" x="33" y="77"/><use href="#part-cell" x="235" y="77"/>
+  <rect x="46" y="89" width="12" height="24" rx="2" fill="#54877b"/>
+  <path d="M161 101h55m-12-10 12 10-12 10" class="motion"/>
+  <g fill="#367668"><rect x="248" y="89" width="17" height="24" rx="2"/><rect x="269" y="89" width="17" height="24" rx="2"/><rect x="290" y="89" width="17" height="24" rx="2"/><rect x="311" y="89" width="12" height="24" rx="2"/></g>
+  <text x="90" y="160" class="smaller">Peu d’énergie</text><text x="291" y="160" class="smaller">Plus d’énergie</text>
+  <text x="200" y="204">La manivelle a tourné.</text>
+</g>
+<g data-picture="3" hidden>
+  <text x="100" y="32">Ouvert</text><text x="300" y="32">Fermé</text>
+  <g transform="translate(12 49)"><use href="#part-circuit"/><path d="M55 18L100-3" class="contact"/>
+    <circle cx="143" cy="68" r="13" fill="#dae4df" class="edge"/></g>
+  <g transform="translate(210 49)"><use href="#part-circuit"/><path d="M55 18h51" class="contact"/>
+    <circle cx="143" cy="68" r="27" fill="url(#part-glow)"/><circle cx="143" cy="68" r="13" fill="#ffd15c" class="edge"/>
+    <path d="M122 59l-7-3m37-9 3-7m8 37 8 3" class="light-ray"/></g>
+  <text x="100" y="202">DEL éteinte</text><text x="300" y="202">DEL allumée</text>
+</g>
+<g data-picture="4" hidden>
+  <ellipse cx="217" cy="92" rx="96" ry="63" fill="url(#part-glow)"/>
+  <path d="M174 134v44q0 12-15 12h-47m89-56v43q0 13 14 13h36" fill="none" stroke="#677e7c" stroke-width="6"/>
+  <path d="M158 128V96a30 30 0 0 1 60 0v32z" fill="url(#part-glass)" class="edge"/>
+  <rect x="151" y="126" width="74" height="10" rx="4" fill="#f4c960" class="edge"/>
+  <path d="M174 124v-13h11l11-12v25" fill="none" stroke="#83693e" stroke-width="3"/><path d="M167 98q0-13 9-18" fill="none" stroke="#fff9df" stroke-width="4"/>
+  <path d="M190 50V26m29 34 15-20m-74 20-16-19m92 42 21-9" class="light-ray"/>
+  <text x="301" y="60">Lumière</text><path d="M133 115q-7-7-13 0t-13 0t-13 0" class="heat-wave"/>
+  <text x="65" y="145" class="smaller">Chaleur</text><text x="188" y="217" class="smaller">Pattes reliées au circuit</text>
+</g>
 </svg>
 <div class="part-copy" aria-live="polite" aria-atomic="true"><p class="part-progress" id="part-progress">0 pièce explorée sur 5</p><h3 id="part-heading">Choisis une pièce</h3><p id="part-description">Clique sur un bouton pour découvrir ce qui se passe dans la lampe.</p></div>
 </div></section>
