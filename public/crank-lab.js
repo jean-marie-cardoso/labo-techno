@@ -18,8 +18,28 @@ const descriptions=[
  'Fermé, l’interrupteur permet le passage dans le circuit des DEL. Ouvert, il coupe ce passage.',
  'Les DEL reçoivent de l’énergie électrique et produisent de la lumière. Une partie de l’énergie est aussi dissipée en chaleur.'
 ];
-const nodes=['.crank-handle','.crank-generator','.crank-stock','.crank-switch','.crank-leds'];
-for(const b of document.querySelectorAll('[data-part]')){b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{document.querySelectorAll('[data-part]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));$('part-description').textContent=descriptions[+b.dataset.part];nodes.forEach((s,i)=>{graph.querySelector(s).style.filter=i===+b.dataset.part?'drop-shadow(0 0 7px #d97912)':''});$('inside').checked=true;draw()})}
+const partButtons = [...document.querySelectorAll('[data-part]')];
+const partPictures = document.querySelectorAll('[data-picture]');
+const exploredParts = new Set();
+const partActions = ['Mettre en mouvement', 'Transformer le mouvement en électricité', 'Garder une réserve d’énergie', 'Ouvrir ou fermer le circuit', 'Transformer l’électricité en lumière'];
+
+for (const button of partButtons) {
+ button.addEventListener('click', () => {
+  const index = Number(button.dataset.part);
+  exploredParts.add(index);
+  for (const other of partButtons) {
+   other.setAttribute('aria-pressed', String(other === button));
+   other.classList.toggle('part-seen', exploredParts.has(Number(other.dataset.part)));
+  }
+  for (const picture of partPictures) {
+   picture.toggleAttribute('hidden', Number(picture.dataset.picture) !== index);
+  }
+  $('part-heading').textContent = partActions[index];
+  $('part-description').textContent = descriptions[index];
+  const count = exploredParts.size;
+  $('part-progress').textContent = count === 5 ? 'Les 5 pièces ont été explorées !' : count + (count === 1 ? ' pièce explorée sur 5' : ' pièces explorées sur 5');
+ });
+}
 function lit(){return energy>0&&$('switch').checked}
 function pause(){running=false;clearInterval(clock);clock=null}
 function draw(){
