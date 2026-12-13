@@ -1,0 +1,157 @@
+/* 5S08 – Schémas de transmission */
+:root{--ink:#143a39;--green:#066b5d;--stroke:#cfdfda;--amber:#ad4809;--blue:#135e9b}
+body{background:#f4f6f0;color:var(--ink);font-size:17px;line-height:1.5}
+header,main,footer{max-width:1220px;padding:0 32px}
+header{padding-top:21px;padding-bottom:14px;border-bottom:1px solid #d6e0d9}
+.brand,.duo,h2,.sheet h3,nav a,.buttons,button,.caption,.legend,.legend span,.diagnosis h3{display:flex;align-items:center;gap:10px}
+.brand{font-size:20px;letter-spacing:-.7px}
+.brand svg{width:26px;margin:0}
+.badge{background:#e2ede3;color:#235d53;font-weight:650}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;padding:10px 0 16px}
+.hero img{height:auto;max-height:286px;width:100%;object-fit:contain}
+h1{font-size:clamp(38px,4.7vw,62px);letter-spacing:-.047em;line-height:1.04;margin:10px 0 16px;font-weight:800}
+h1 em{color:var(--green);font-style:normal}
+.lead{font-size:clamp(18px,1.8vw,22px);line-height:1.4;margin:0;max-width:530px;color:#294c4a}
+.duo{font-size:15px;margin:16px 0 10px;color:#476360;max-width:600px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#144c47;border-radius:14px;overflow:hidden}
+nav a{font-size:16px;color:white;font-weight:650;text-decoration:none;padding:14px 6px;justify-content:center;min-height:54px}
+nav a+a{border-left:1px solid #41716c}
+nav a:hover,nav a:focus-visible{background:var(--green)}
+nav b,h2 span{background:#d4ede0;color:#125b4d;font-size:14px;font-weight:800;padding:3px 8px;border-radius:7px;line-height:1.5}
+.panel{padding:clamp(20px,2.4vw,32px);margin:24px 0;background:#fff;border:1px solid #d8e2db;border-radius:20px;box-shadow:0 3px 5px #16383106;scroll-margin-top:12px}
+h2{font-size:clamp(24px,2.25vw,30px);margin:0 0 10px;gap:14px;letter-spacing:-.035em;line-height:1.22}
+h2 span{font-size:17px;color:white;background:var(--green);padding:5px 10px;letter-spacing:0;border-radius:9px}
+h3{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.02em}
+p{margin:8px 0 0}
+.panel>p{margin:0 0 20px;color:#355451}
+.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,1fr);gap:clamp(18px,2.2vw,30px);align-items:start}
+.side,.sorting{min-width:0}
+.side,.sheet{border-radius:14px;background:#eff5ef;padding:20px;color:#20433f;font-size:16px}
+.side ul{padding-left:22px}
+.side li{padding-left:3px;margin:10px 0}
+.side li::marker{color:var(--green)}
+.sheet{margin-top:20px}
+.sheet b,.side b{color:var(--green);margin-right:5px}
+.sheet h3,.diagnosis h3{color:var(--green);font-size:18px}
+.sorting>p{font-size:16px;color:#415c59}
+.bench{position:relative;overflow:hidden;isolation:isolate;border-radius:15px;border:1px solid var(--stroke);background:#f5f9f8 radial-gradient(#cededb 0.8px,transparent 1px) center/18px 18px}
+.bench>svg{width:100%;max-height:none;overflow:hidden;margin:0}
+.bench text{font:650 21px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#f5f9f8;stroke-width:6px;stroke-linejoin:round}
+.bench text.small{font-size:18px}
+.bench .hot{cursor:pointer;pointer-events:all}
+.bench .hot:hover{stroke:#f49e3544}
+.caption,.legend{border-top:1px solid #e6d9c2;background:#fff6e6;gap:14px;padding:10px 17px;font-size:16px;line-height:1.4}
+.caption strong{color:#93440b;font-size:17px}
+.caption p{margin:1px 0 0}
+#detail{flex:none;width:62px;margin:0}
+.legend{background:white;border-color:var(--stroke);justify-content:center;gap:32px;font-weight:700}
+.in{color:var(--amber)}
+.out{color:var(--blue)}
+.legend span::before{content:"";width:13px;height:13px;border-radius:50%;background:currentColor}
+button,.secondary{padding:11px 15px;border-radius:10px;background:var(--green);color:white;margin:0;font-weight:650;justify-content:center;line-height:1.4}
+button:disabled{opacity:.36}
+button:enabled:hover{filter:brightness(.93)}
+button:focus-visible,summary:focus-visible,select:focus-visible,nav a:focus-visible{outline:3px solid #df771e;outline-offset:2px}
+nav a:focus-visible{outline-offset:-4px}
+button svg,.duo svg,.sheet h3 svg,.diagnosis h3 svg{margin:0;width:21px;flex-shrink:0}
+.secondary{background:#e8f1ec;color:#194e45}
+.buttons{margin-top:13px;flex-wrap:wrap;gap:8px}
+.buttons button{font-size:15px;gap:7px;padding:12px 13px}
+.buttons button[aria-pressed=true]{background:#20495c}
+.buttons button span{display:grid}
+.buttons button span::after{content:attr(data-label);height:0;visibility:hidden}
+#bike-order{list-style:none;padding:0;margin:16px 0 0;counter-reset:rank;display:grid;gap:9px}
+#bike-order li,.options button{display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:63px;background:white;border:1px solid var(--stroke);border-radius:12px}
+#bike-order li::before{counter-increment:rank;content:counter(rank);text-align:center;font-size:14px;font-weight:700;color:#57716c;min-width:20px}
+#bike-order .chosen{background:#fff6e6;border-color:#e9903d;box-shadow:inset 0 0 0 1px #e9903d}
+#bike-order button{padding:0}
+#bike-order [data-piece],.options button{justify-content:flex-start;background:none;color:var(--ink);flex:1}
+#bike-order .chosen [data-piece]{color:#8e4007}
+#bike-order [data-piece]:hover,.options button:hover{text-decoration:underline;text-underline-offset:3px}
+#bike-order [data-piece] svg{width:45px}
+#bike-order .secondary{width:39px;height:40px;border-radius:9px}
+#bike-order .chosen .secondary{background:white}
+#bike-order .secondary svg{width:20px}
+.options{display:grid;gap:9px;margin:18px 0}
+.options button{background:white;padding:7px 12px;text-align:left;gap:15px}
+.options button svg{width:60px}
+.options button[aria-pressed=true]{background:#fff;border-color:#16806c;box-shadow:inset 0 0 0 1px #16806c;color:#086456}
+label{display:block;font-weight:700;margin:14px 0 7px}
+select{font:inherit;width:100%;min-width:0;border-radius:9px;border:1px solid #9bb9af;background:white;color:var(--ink);padding:10px}
+.status{color:#3f615b;font-size:16px;margin-top:12px}
+.status:empty{display:none}
+details{border-top:1px solid #c5dace;margin-top:16px;padding-top:13px}
+summary{cursor:pointer;font-weight:700;color:var(--green)}
+#repair-test{margin-top:12px}
+footer{padding-top:24px;padding-bottom:44px;font-size:15px}
+@media(max-width:1020px){
+  header,main,footer{padding-inline:20px}
+  .split{grid-template-columns:minmax(0,1.6fr) minmax(310px,1fr)}
+  #bike-order li{min-height:55px;padding:4px 5px}
+  #bike-order [data-piece] svg{width:38px}
+  #bike-order [data-piece]{gap:6px;font-size:15px}
+  #bike-order .secondary{width:36px}
+  .side{padding:16px}
+  .buttons button{padding:10px;font-size:14px}
+  nav a{font-size:15px;gap:7px}
+  .hero{grid-template-columns:1.2fr 1fr}
+}
+@media(max-width:820px){
+  .split{grid-template-columns:1fr}
+  .panel{padding:20px}
+  .sorting>p{margin:4px 0}
+  #bike-order{margin-top:10px;gap:5px}
+  #bike-order .secondary{width:46px;height:42px}
+  #bike-order [data-piece]{gap:14px;font-size:16px}
+  #bike-order li{padding:2px 9px;min-height:50px}
+  nav{grid-template-columns:1fr 1fr}
+  nav a{justify-content:flex-start;padding:10px 15px;min-height:44px}
+  nav a:nth-child(odd){border-left:0}
+  nav a:nth-child(n+3){border-top:1px solid #41716c}
+  h1{font-size:clamp(31px,5vw,41px)}
+  .hero{grid-template-columns:1.25fr 1fr}
+  .hero img{grid-row:1;grid-column:2}
+  .hero>div{display:contents}
+  h1{grid-row:1;grid-column:1}
+  .lead,.duo{grid-column:1/-1}
+  .duo{margin:10px 0 0}
+  .options{grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+  .options button{flex-direction:column;gap:6px;font-size:14px;padding:8px 4px;line-height:1.2;text-align:center}
+  #q2 .side{grid-row:1}
+  .side label{margin-top:8px}
+  #q2 label,#q2 select{display:inline-block;width:auto}
+  #q2 select{margin-left:8px;padding:8px}
+}
+@media(max-width:580px){
+  header,main,footer{padding-inline:12px}
+  header{padding-block:12px}
+  .brand{gap:6px;font-size:16px}
+  .brand svg{width:21px}
+  .badge{font-size:12px;padding:5px 8px}
+  .hero{grid-template-columns:1fr 37%;padding:10px 0 14px}
+  h1{font-size:clamp(22px,6.6vw,35px);margin:6px 0 12px}
+  .lead{font-size:16px}
+  .duo{font-size:14px}
+  nav a{padding:8px;font-size:clamp(12px,3.35vw,15px);gap:5px}
+  nav b{padding:3px 5px;font-size:12px}
+  h2{font-size:21px;gap:9px}
+  h2 span{font-size:15px;padding:4px 8px}
+  body{font-size:16px}
+  .panel{padding:16px 12px;margin:15px 0;border-radius:14px}
+  .panel>p{margin-bottom:13px}
+  .side,.sheet{padding:13px}
+  .bench text,.bench text.small{font-size:24px}
+  .caption{padding:8px;gap:8px;font-size:15px}
+  #detail{width:49px}
+  .buttons{gap:6px;margin-top:10px}
+  .buttons button{padding:10px 8px;gap:5px;flex:auto;min-height:44px}
+  .buttons svg{width:17px}
+  #bike-order li{padding:3px 4px;gap:3px}
+  #bike-order [data-piece]{gap:6px;font-size:15px}
+  #bike-order .secondary{width:39px}
+  #q2 label,#q2 select{display:block;width:100%;margin-left:0}
+  .options button{font-size:13px;overflow-wrap:anywhere}
+  .options button svg{width:48px}
+  .sheet h3,.diagnosis h3{align-items:flex-start}
+  footer{font-size:14px}
+}

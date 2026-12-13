@@ -1,35 +1,170 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5e · S08 · Le vélo transmet le mouvement</title><link rel="stylesheet" href="../../atelier.css"><script defer src="../../classe-calme.js"></script><style>
-nav,.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}nav a{background:#e2ece7;padding:9px 14px;border-radius:9px;text-decoration:none;color:#1c6257}.buttons button{margin:0}button[aria-pressed=true]{background:#214f6a;box-shadow:inset 0 -4px #aed2e6}button:disabled{opacity:.45;cursor:default}.bench{background:#f3f6f4;border:1px solid #d4e0d9;border-radius:14px;padding:14px;margin:18px 0}.bench svg{width:100%;height:auto;max-height:none;margin:0;display:block;overflow:hidden}.split{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:start}.help{background:#edf2e8;border-radius:9px;padding:12px 16px}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}.input{background:#b85a12}.output{background:#246e9a}.readout{font-size:17px;min-height:2em;margin:10px 0}.order{margin:0}.order button{min-width:44px}.order li{padding:4px 9px}select{font:inherit;background:white;border:1px solid #90aaa0;border-radius:7px;padding:9px;color:inherit}label{display:block;margin:12px 0}li{margin:8px 0}.bench svg text{font-size:18px;fill:#244940}.key{font-size:15px;color:#4f6961}section[id]{scroll-margin-top:18px}.part-list{display:flex;gap:7px;flex-wrap:wrap}.part-list button{background:#e5eee9;color:#244940;padding:8px 12px;font-size:15px}.part-list button[aria-pressed=true]{background:#214f6a;color:white}.steps{padding-left:24px}.plain-list{padding-left:24px}@media(max-width:760px){.split{grid-template-columns:1fr}.panel{padding:18px}.bench{padding:5px}.buttons button{font-size:15px;padding:11px}nav a{font-size:15px}.bench svg text{font-size:19px}}
-</style></head><body><header><span class="brand">◈ Le labo techno</span><span class="badge">5e · Séquence 08</span></header><main>
-<section class="hero"><p class="eyebrow">REPÉRER · FAIRE BOUGER · EXPLIQUER</p><h1>Le vélo transmet le mouvement</h1><p class="lead">Les jambes font tourner les pédales. Comment le mouvement arrive-t-il à la roue arrière ?</p><p>Garde ta fiche à côté de toi. Les quatre étapes suivent Q1, Q2, Q3 et Q4. À deux, échangez les commandes ; chacun garde ses réponses sur papier.</p><nav aria-label="Questions de la fiche"><a href="#q1">Q1 · Les pièces du vélo</a><a href="#q2">Q2 · Trois mécanismes</a><a href="#q3">Q3 · Chercher la panne</a><a href="#q4">Q4 · Le treuil</a></nav></section>
-<section class="panel" id="q1"><span class="step">Q1 · REPÉRER</span><h2>Du pédalier à la roue arrière</h2><ol class="steps"><li>Choisis une pièce pour la repérer sur le vélo.</li><li>Fais tourner les pédales, puis remets les cinq pièces dans l’ordre du trajet du mouvement avec les flèches ↑ et ↓.</li><li><strong>Q1a · Sur ta feuille :</strong> écris les cinq noms dans cet ordre et relie-les par des flèches (→). Chaque flèche montre le passage du mouvement d’une pièce à la suivante.</li><li><strong>Q1b :</strong> quel rôle joue la chaîne entre le plateau et le pignon ? Explique en une phrase.</li><li><strong>Q1c :</strong> qui fournit l’énergie pour faire avancer le vélo ?</li></ol><div class="part-list" role="group" aria-label="Pièces à repérer"><button data-piece="pedalier" aria-pressed="true">Pédalier</button><button data-piece="plateau" aria-pressed="false">Plateau</button><button data-piece="chaine" aria-pressed="false">Chaîne</button><button data-piece="pignon" aria-pressed="false">Pignon</button><button data-piece="roue" aria-pressed="false">Roue arrière</button></div><div class="split"><div><div class="bench"><svg id="bike1" viewBox="0 0 680 330" role="img" aria-label="Vélo et pièces de la transmission"></svg></div><p id="piece-note" class="readout" aria-live="polite"></p><div class="buttons"><button id="bike-play">Faire tourner les pédales</button><button id="bike-step" class="secondary">Avancer un peu</button></div></div><div><h3>Ton ordre des pièces</h3><ol id="bike-order" class="order" aria-label="Ordre proposé des cinq pièces"></ol><p class="key">Les boutons ↑ et ↓ déplacent les cartes. Sur ta feuille, utilise des flèches → entre les noms des pièces.</p></div></div></section>
-<section class="panel" id="q2"><span class="step">Q2 · COMPARER</span><h2>Quel mouvement entre ? Quel mouvement sort ?</h2><p>Essaie les <strong>trois mécanismes</strong>. Le repère orange suit la pièce d’entrée, que l’on entraîne. Le repère bleu suit la pièce de sortie, qui reçoit le mouvement.</p><div class="buttons" role="group" aria-label="Mécanisme à observer"><button data-mechanism="chain" aria-pressed="true">Chaîne et roues dentées</button><button data-mechanism="gears" aria-pressed="false">Engrenages</button><button data-mechanism="rack" aria-pressed="false">Pignon et crémaillère</button></div><div class="bench"><svg id="mechanism" viewBox="0 0 680 300" role="img" aria-label="Mécanisme avec repères d’entrée et de sortie"></svg><div class="legend"><span><i class="dot input"></i>Entrée</span><span><i class="dot output"></i>Sortie</span></div></div><label>Sens de l’entrée <select id="direction"><option value="1">Sens horaire ↻</option><option value="-1">Sens antihoraire ↺</option></select></label><div class="buttons"><button id="mechanism-play">Mettre en mouvement</button><button id="mechanism-step" class="secondary">Avancer un peu</button><button id="mechanism-reset" class="secondary">Revenir au départ</button></div><p id="mechanism-note" class="readout" role="status"></p><div class="help"><strong>Sur ta feuille de classeur, pour chaque mécanisme :</strong><ol><li>Dessine une flèche pour le mouvement d’entrée et une autre pour celui de sortie.</li><li>Écris « transmission » si le type de mouvement reste identique, ou « transformation » s’il change.</li></ol><p>Une rotation tourne autour d’un axe. Une translation avance en ligne droite. Deux rotations peuvent avoir des sens opposés : leur type reste le même.</p></div></section>
-<section class="panel" id="q3"><span class="step">Q3 · DIAGNOSTIQUER ET RÉPARER</span><h2>Pourquoi la roue ne tourne-t-elle plus ?</h2><p>Ce vélo ne transmet plus le mouvement jusqu’à la roue arrière. Lance les pédales et cherche où le mouvement s’arrête.</p><ol class="steps"><li><strong>Q3a :</strong> quelles pièces bougent encore ? Lesquelles restent immobiles ?</li><li><strong>Q3b :</strong> entre quelles pièces le mouvement ne passe-t-il plus ? Observe la chaîne pour trouver la cause.</li><li><strong>Q3c :</strong> note ta réparation sur ta feuille de classeur, puis teste-la ci-dessous. La roue est-elle à nouveau entraînée ?</li></ol><div class="bench"><svg id="bike3" viewBox="0 0 680 330" role="img" aria-label="Vélo à observer pour rechercher la panne et tester une réparation"></svg></div><div class="buttons"><button id="fault-play">Faire tourner les pédales</button><button id="fault-step" class="secondary">Avancer un peu</button><button id="fault-reset" class="secondary">Revenir au vélo en panne</button></div><p id="fault-note" class="readout" role="status"></p><details id="repair-panel"><summary>J’ai noté mon diagnostic : tester une réparation</summary><label for="repair-choice">Réparation à essayer</label><select id="repair-choice"><option value="">Choisir une réparation</option><option value="wheel">Remplacer la roue arrière</option><option value="chain">Replacer la chaîne sur le plateau</option><option value="sprocket">Remplacer le pignon</option></select><div class="buttons"><button id="repair-test" disabled>Appliquer et tester</button></div><p>Chaque essai repart du même vélo en panne et applique seulement la réparation choisie.</p></details><div class="help"><strong>Sur ta feuille de classeur :</strong><p>Compare le mouvement avant et après ton essai. Explique si ta réparation rétablit la transmission jusqu’à la roue.</p></div></section>
-<section class="panel" id="q4"><span class="step">Q4 · ASSOCIER</span><h2>Retrouve les pièces du treuil de ta fiche</h2><p>Un treuil utilise un câble pour tirer ou soulever une charge. Observe les trois pièces nommées sur le schéma. Lance le treuil pour voir ce qui se passe.</p><div class="bench"><svg id="winch" viewBox="0 0 680 340" role="img" aria-label="Treuil électrique avec moteur, engrenages, tambour, câble et charge"></svg></div><div class="buttons"><button id="winch-play">Faire fonctionner le treuil</button><button id="winch-reset" class="secondary">Revenir au départ</button></div><p id="winch-note" class="readout" role="status"></p><div class="help"><strong>Sur ta feuille de classeur, associe chaque fonction à une pièce :</strong><ul class="plain-list"><li>Convertir l’énergie électrique en mouvement.</li><li>Transmettre le mouvement.</li><li>Enrouler le câble.</li></ul><p>Pièces à utiliser : <strong>moteur · engrenages · tambour</strong>.</p></div></section>
-<button id="restart" class="secondary">Recommencer les quatre étapes</button></main><footer>5e · S08 · Technologie 2026–2027 · Cours : <a href="https://jmtechno.fr/508">jmtechno.fr/508</a></footer>
-<script>
-'use strict';const $=id=>document.getElementById(id);const rad=a=>a*Math.PI/180;
-function gear(x,y,r,n,a,color='#bdd2d6',dot='#246e9a'){let pts=[];for(let i=0;i<n*4;i++){let t=i*Math.PI*2/(n*4),rr=i%4===0||i%4===3?r-5:r+2;pts.push(`${x+rr*Math.cos(t)},${y+rr*Math.sin(t)}`)}return `<g transform="rotate(${a} ${x} ${y})"><polygon points="${pts.join(' ')}" fill="${color}" stroke="#425f66" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r*.59}" fill="#edf4ef"/><path d="M${x-r*.65} ${y}H${x+r*.65}M${x} ${y-r*.65}V${y+r*.65}" stroke="#748c8d" stroke-width="6"/><circle cx="${x+r*.45}" cy="${y-r*.2}" r="7" fill="${dot}"/><circle cx="${x}" cy="${y}" r="6" fill="#425f66"/></g>`}
-function wheel(x,y,r,a){return `<g transform="rotate(${a} ${x} ${y})"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#3a4d50" stroke-width="9"/><circle cx="${x}" cy="${y}" r="${r-7}" fill="none" stroke="#a7b8b7" stroke-width="2"/>${Array.from({length:12},(_,i)=>`<path d="M${x} ${y}L${x+r*.9*Math.cos(i*Math.PI/6)} ${y+r*.9*Math.sin(i*Math.PI/6)}" stroke="#a7b8b7" stroke-width="1.5"/>`).join('')}<circle cx="${x+r-12}" cy="${y}" r="7" fill="#246e9a"/></g>`}
-function chainPath(x1,y,r1,x2,r2){let d=x2-x1,t=(r1-r2)/d,u=Math.sqrt(1-t*t);return `M${x1+r1*t} ${y-r1*u}L${x2+r2*t} ${y-r2*u}A${r2} ${r2} 0 0 1 ${x2+r2*t} ${y+r2*u}L${x1+r1*t} ${y+r1*u}A${r1} ${r1} 0 0 1 ${x1+r1*t} ${y-r1*u}`}
-function chain(d,a){return `<path d="${d}" fill="none" stroke="#425259" stroke-width="8"/><path d="${d}" fill="none" stroke="#c8d3d5" stroke-width="3" stroke-dasharray="5 6" stroke-dashoffset="${-a}"/>`}
-const notes={pedalier:'Le pédalier porte les manivelles et les pédales sur lesquelles on appuie.',plateau:'Le plateau est la grande roue dentée fixée au pédalier.',chaine:'La chaîne est constituée de maillons qui s’accrochent aux dents.',pignon:'Le pignon est la petite roue dentée située au centre de la roue arrière.',roue:'La roue arrière entraîne le vélo quand elle tourne sur le sol.'};let piece='pedalier',order=['Pignon','Pédalier','Roue arrière','Plateau','Chaîne'];
-function bicycle(a,fault=false,selected=''){let out=fault?0:a*2;let emphasis={pedalier:[300,190,46],plateau:[300,190,48],chaine:[223,225,0],pignon:[150,190,30],roue:[150,190,103]}[selected];let path=fault?'M150 166Q235 154 331 244Q291 277 150 214A24 24 0 0 1 150 166':chainPath(150,190,24,300,48);return `${wheel(150,190,96,out)}${wheel(530,190,96,0)}<path d="M150 190L236 77L300 190ZM236 77H478L300 190M478 77L530 190M478 77L469 42H509M236 77L225 54" fill="none" stroke="#448776" stroke-width="10" stroke-linejoin="round"/><path d="M202 52H249" stroke="#344f51" stroke-width="12" stroke-linecap="round"/>${emphasis?emphasis[2]?`<circle cx="${emphasis[0]}" cy="${emphasis[1]}" r="${emphasis[2]+7}" fill="none" stroke="#ce801c" stroke-width="5" stroke-dasharray="8 5"/>`:`<path d="${path}" fill="none" stroke="#efc16f" stroke-width="17"/>`:''}${gear(150,190,22,12,out,'#d4e0dd')}${gear(300,190,46,24,a,'#cadfd6','#b85a12')}${chain(path,fault?0:a*.84)}<g transform="rotate(${a} 300 190)"><path d="M255 190H345" stroke="#7b5441" stroke-width="9"/><path d="M246 185V195M345 180V200" stroke="#344b4a" stroke-width="12" stroke-linecap="round"/></g><path d="M73 299H624" stroke="#bdc9c1" stroke-width="3"/><text x="55" y="26">Roue arrière</text><text x="438" y="26">Avant du vélo</text>${fault?'<path d="M362 310L322 248" stroke="#a14b29" stroke-width="2"/><text x="370" y="320">Chaîne</text>':''}`}
-let ba=0,fa=0,ma=0,wa=0,broken=true,kind='chain';let active=null,last=0;
-const playIds={bike:'bike-play',fault:'fault-play',mechanism:'mechanism-play',winch:'winch-play'};const labels={bike:'Faire tourner les pédales',fault:'Faire tourner les pédales',mechanism:'Mettre en mouvement',winch:'Faire fonctionner le treuil'};
-function stop(){active=null;for(const[k,id]of Object.entries(playIds)){$(id).textContent=labels[k];$(id).setAttribute('aria-pressed','false')}}
-function drawBike(){$('bike1').innerHTML=bicycle(ba,false,piece);$('piece-note').textContent=notes[piece]}
-function drawFault(){$('bike3').innerHTML=bicycle(fa,broken);$('bike3').dataset.pedalAngle=fa;$('bike3').dataset.wheelAngle=broken?0:fa*2}
-function drawMechanism(){let s='';if(kind==='chain'){s=gear(180,143,60,24,ma,'#f0d2a6','#b85a12')+gear(450,143,30,12,ma*2,'#bedce8')+chain(chainPath(180,143,63,450,33),ma*1.05)+`<text x="130" y="55">Plateau</text><text x="410" y="75">Pignon</text><text x="300" y="215">Chaîne</text><text x="108" y="265">Entrée</text><text x="415" y="265">Sortie</text>`}else if(kind==='gears'){s=gear(284,145,60,24,ma,'#f0d2a6','#b85a12')+gear(404,145,60,24,-ma+7.5,'#bedce8')+'<text x="172" y="62">Roue dentée d’entrée</text><text x="379" y="241">Roue dentée de sortie</text>'}else{let dx=-ma*Math.PI/180*48;let teeth='';for(let i=0;i<30;i++){let x=95+i*12.566;teeth+=`L${x} 190L${x+3.14} 182H${x+6.28}L${x+9.42} 190`}s=`<path d="M82 225H581" stroke="#b7c9c0" stroke-width="8"/>${gear(340,140,48,24,ma,'#f0d2a6','#b85a12')}<g transform="translate(${dx} 0)"><path d="M95 190${teeth}L472 216H95Z" fill="#bedce8" stroke="#425f66" stroke-width="2"/><circle cx="300" cy="203" r="6" fill="#246e9a"/></g><text x="297" y="56">Pignon</text><text x="270" y="270">Crémaillère</text><text x="415" y="129">Entrée</text><text x="105" y="263">Sortie</text>`}$('mechanism').innerHTML=s;$('mechanism').dataset.kind=kind;$('mechanism').dataset.inputAngle=ma;$('mechanism').dataset.outputValue=kind==='rack'?-ma*Math.PI/180*48:kind==='gears'?-ma:ma*2;$('mechanism-note').textContent=kind==='rack'&&Math.abs(ma)>=90?'Fin de course : inverse le sens pour faire revenir la crémaillère.':'Suis les deux repères. Tu peux avancer par petits pas ou inverser le sens.'}
-function drawWinch(){let lift=wa*.55,y=280-lift;let coils=Array.from({length:7},(_,i)=>`<ellipse cx="${417+i*6}" cy="135" rx="8" ry="31" fill="none" stroke="#61747a" stroke-width="3"/>`).join('');$('winch').innerHTML=`<path d="M60 135H125" stroke="#ba761b" stroke-width="5"/><path d="M95 97L83 116H98L88 135" fill="none" stroke="#ba761b" stroke-width="3"/><text x="33" y="72">Électricité</text><rect x="125" y="101" width="108" height="70" rx="13" fill="#7bb0a2" stroke="#345d54" stroke-width="3"/><path d="M141 115V157M155 115V157M169 115V157" stroke="#b0d2c6" stroke-width="4"/><path d="M233 135H275" stroke="#677a80" stroke-width="9"/>${gear(275,135,24,12,wa*4,'#edd0a4','#b85a12')}${gear(335,135,36,18,-wa*4*2/3+10,'#c2d7df')}<path d="M335 135H407" stroke="#677a80" stroke-width="9"/><rect x="405" y="104" width="61" height="62" rx="5" fill="#afc4c8" stroke="#3d5e67" stroke-width="3"/>${coils}<ellipse cx="405" cy="135" rx="10" ry="41" fill="#8eabb5" stroke="#3d5e67" stroke-width="3"/><ellipse cx="468" cy="135" rx="10" ry="41" fill="#c4d8dd" stroke="#3d5e67" stroke-width="3"/><g transform="rotate(${-wa*4*2/3} 468 135)"><path d="M468 105V165" stroke="#577e8c" stroke-width="3"/><circle cx="468" cy="108" r="5" fill="#246e9a"/></g><path d="M445 166V${y}" stroke="#526a74" stroke-width="4"/><path d="M445 ${y}V${y+9}Q445 ${y+19} 455 ${y+17}" fill="none" stroke="#526a74" stroke-width="4"/><rect x="417" y="${y+17}" width="60" height="32" rx="3" fill="#d3ac72" stroke="#906e41" stroke-width="2"/><path d="M447 ${y+17}V${y+49}" stroke="#a48355" stroke-width="3"/><text x="143" y="205">Moteur</text><text x="263" y="72">Engrenages</text><text x="461" y="72">Tambour</text><path d="M485 80L470 92M320 80V94" stroke="#6e8b83"/><text x="490" y="225">Câble</text><path d="M485 219H450" stroke="#6e8b83"/><text x="492" y="${y+42}">Charge</text>`;$('winch').dataset.lift=lift;$('winch-note').textContent=wa>=120?'La charge est en haut. Reviens au départ pour observer à nouveau.':'Observe le moteur, les roues dentées et le tambour pendant la montée de la charge.'}
-function move(k,d){if(k==='bike'){ba+=d;drawBike()}if(k==='fault'){fa+=d;drawFault()}if(k==='mechanism'){ma+=d*Number($('direction').value);if(kind==='rack'){ma=Math.max(-90,Math.min(90,ma));if(Math.abs(ma)>=90)stop()}drawMechanism()}if(k==='winch'){wa=Math.min(120,wa+d);if(wa>=120)stop();drawWinch()}}
-function play(k){if(active===k){stop();return}stop();if(k==='winch'&&wa>=120)wa=0;active=k;$(playIds[k]).textContent='Pause';$(playIds[k]).setAttribute('aria-pressed','true');last=performance.now()}
-function tick(t){if(active){let d=Math.min((t-last)/1000,.05)*35;move(active,d)}last=t;requestAnimationFrame(tick)}requestAnimationFrame(tick);
-function drawOrder(focus){$('bike-order').replaceChildren();order.forEach((name,i)=>{let li=document.createElement('li'),span=document.createElement('span');span.textContent=name;li.append(span);for(const[step,arrow,verb]of[[-1,'↑','Monter'],[1,'↓','Descendre']]){let b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=arrow;b.setAttribute('aria-label',verb+' '+name);b.disabled=i+step<0||i+step>=order.length;b.onclick=()=>{[order[i],order[i+step]]=[order[i+step],order[i]];drawOrder(verb+' '+name)};li.append(b)}$('bike-order').append(li)});if(focus)[...$('bike-order').querySelectorAll('button')].find(b=>b.getAttribute('aria-label')===focus)?.focus()}
-document.querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{piece=b.dataset.piece;document.querySelectorAll('[data-piece]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBike()});
-document.querySelectorAll('[data-mechanism]').forEach(b=>b.onclick=()=>{stop();kind=b.dataset.mechanism;ma=0;document.querySelectorAll('[data-mechanism]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMechanism()});
-for(const k of Object.keys(playIds))$(playIds[k]).onclick=()=>play(k);
-for(const k of ['bike','mechanism','fault'])$(k+'-step').onclick=()=>{stop();move(k,15)};
-$('mechanism-reset').onclick=()=>{stop();ma=0;drawMechanism()};$('fault-reset').onclick=()=>{stop();broken=true;fa=0;drawFault();$('repair-choice').value='';$('repair-test').disabled=true;$('repair-panel').open=false;$('fault-note').textContent='Vélo en panne : lance les pédales et observe les cinq pièces.'};$('repair-choice').onchange=()=>{$('repair-test').disabled=!$('repair-choice').value};$('repair-test').onclick=()=>{if(!$('repair-choice').value)return;stop();broken=$('repair-choice').value!=='chain';fa=0;drawFault();$('fault-note').textContent='Réparation testée : '+$('repair-choice').selectedOptions[0].text+'. Compare le mouvement avec celui du vélo en panne.';play('fault')};$('winch-reset').onclick=()=>{stop();wa=0;drawWinch()};
-$('restart').onclick=()=>{stop();ba=fa=ma=wa=0;kind='chain';broken=true;piece='pedalier';order=['Pignon','Pédalier','Roue arrière','Plateau','Chaîne'];$('direction').value='1';document.querySelectorAll('[data-mechanism],[data-piece]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mechanism==='chain'||b.dataset.piece==='pedalier'));drawBike();drawMechanism();drawFault();drawWinch();drawOrder();$('fault-note').textContent='Fais un essai avec la chaîne en place, puis avec la chaîne sortie du plateau.'};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});$('restart').click();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>5e · S08 · Le vélo transmet le mouvement</title>
+  <link rel="stylesheet" href="../../atelier.css">
+  <link rel="stylesheet" href="velo.css">
+  <script defer src="../../classe-calme.js"></script>
+  <script defer src="velo.js"></script>
+</head>
+<body>
+<header>
+  <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 31 16 16 31 1 16Z" fill="#087768"/><path d="M16 8 24 16 16 24 8 16Z" fill="#f3f6f1"/><circle cx="16" cy="16" r="4" fill="#e9802f"/></svg>Le labo techno</span>
+  <span class="badge">5e · Séquence 08</span>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Le vélo transmet <br><em>le mouvement</em></h1>
+      <p class="lead">Tu appuies sur les pédales. Comment le mouvement arrive-t-il jusqu’à la roue arrière&nbsp;?</p>
+      <p class="duo">À deux, échangez les commandes. Chacun répond sur sa feuille de classeur.</p>
+    </div>
+    <img src="velo.webp" width="1040" height="693" alt="Vélo vu de profil, avec la chaîne et le plateau du côté visible.">
+  </section>
+  <nav aria-label="Questions de la fiche">
+    <a href="#q1"><b>Q1</b>Les pièces du vélo</a>
+    <a href="#q2"><b>Q2</b>Trois mécanismes</a>
+    <a href="#q3"><b>Q3</b>Chercher la panne</a>
+    <a href="#q4"><b>Q4</b>Le treuil</a>
+  </nav>
+
+  <section class="panel" id="q1">
+    <h2><span>Q1</span>Du pédalier à la roue arrière</h2>
+    <p>Choisis une pièce sur le vélo ou dans la liste pour la voir en orange. Fais tourner les pédales et suis le mouvement.</p>
+    <div class="split">
+      <div>
+        <div class="bench">
+          <svg id="bike1" viewBox="0 0 680 340" role="img" aria-label="Vélo vu de côté. La roue arrière est à gauche. Sélectionne une pièce dans la liste pour la repérer."></svg>
+          <div class="caption" aria-live="polite">
+            <svg id="detail" viewBox="-45 -45 90 90" aria-hidden="true"></svg>
+            <div><strong id="piece-name"></strong><p id="piece-note"></p></div>
+          </div>
+        </div>
+        <div class="buttons">
+          <button id="bike-play">Faire tourner les pédales</button>
+          <button id="bike-step" class="secondary">Pas à pas</button>
+        </div>
+      </div>
+      <div class="sorting">
+        <h3>Ton ordre des pièces</h3>
+        <p>Avec les flèches ↑ et ↓, classe les pièces du pédalier à la roue arrière.</p>
+        <ol id="bike-order" aria-label="Ordre proposé des cinq pièces"></ol>
+      </div>
+    </div>
+    <div class="sheet">
+      <h3>Sur ta feuille</h3>
+      <p><b>Q1a</b> Écris les cinq noms dans l’ordre et relie-les par des flèches → pour montrer le trajet du mouvement.</p>
+      <p><b>Q1b</b> Quel rôle joue la chaîne entre le plateau et le pignon&nbsp;? Explique en une phrase.</p>
+      <p><b>Q1c</b> Qui fournit l’énergie pour faire avancer le vélo&nbsp;?</p>
+    </div>
+  </section>
+
+  <section class="panel" id="q2">
+    <h2><span>Q2</span>Quel mouvement entre&nbsp;? Quel mouvement sort&nbsp;?</h2>
+    <p>Essaie les trois mécanismes. Suis le repère <strong class="in">orange</strong> sur la pièce que tu entraînes, puis le repère <strong class="out">bleu</strong> sur celle qui reçoit le mouvement.</p>
+    <div class="split">
+      <div>
+        <div class="bench">
+          <svg id="mechanism" viewBox="0 0 680 320" role="img" aria-label="Mécanisme avec repères d’entrée et de sortie"></svg>
+          <div class="legend"><span class="in">Entrée</span><span class="out">Sortie</span></div>
+        </div>
+        <div class="buttons">
+          <button id="mechanism-play">Mettre en mouvement</button>
+          <button id="mechanism-step" class="secondary">Pas à pas</button>
+          <button id="mechanism-reset" class="secondary">Revenir au départ</button>
+        </div>
+        <p class="status" id="mechanism-note" role="status"></p>
+      </div>
+      <div class="side">
+        <h3>Choisis un mécanisme</h3>
+        <div class="options" role="group" aria-label="Mécanisme à observer">
+          <button data-mechanism="chain" aria-pressed="true">Chaîne et roues dentées</button>
+          <button data-mechanism="gears" aria-pressed="false">Engrenages</button>
+          <button data-mechanism="rack" aria-pressed="false">Pignon et crémaillère</button>
+        </div>
+        <label for="direction">Sens de l’entrée</label>
+        <select id="direction">
+          <option value="1">↻ Sens horaire</option>
+          <option value="-1">↺ Sens antihoraire</option>
+        </select>
+      </div>
+    </div>
+    <div class="sheet">
+      <h3>Sur ta feuille · Pour chaque mécanisme</h3>
+      <p>Dessine une flèche pour le mouvement d’entrée et une autre pour celui de sortie.</p>
+      <p>Écris «&nbsp;transmission&nbsp;» si le type de mouvement reste le même, ou «&nbsp;transformation&nbsp;» s’il change.</p>
+      <p>Une <strong>rotation</strong> se fait autour d’un axe. Une <strong>translation</strong> se fait ici en ligne droite. Deux rotations de sens opposés restent des rotations.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="q3">
+    <h2><span>Q3</span>Pourquoi la roue ne tourne-t-elle plus&nbsp;?</h2>
+    <p>Observe la transmission en gros plan. Lance les pédales et cherche où le mouvement s’arrête.</p>
+    <div class="split">
+      <div>
+        <div class="bench">
+          <svg id="bike3" viewBox="0 0 680 335" role="img" aria-label="Gros plan du vélo en panne. Roue arrière et pignon à gauche, plateau et pédalier à droite."></svg>
+        </div>
+        <div class="buttons">
+          <button id="fault-play">Faire tourner les pédales</button>
+          <button id="fault-step" class="secondary">Pas à pas</button>
+          <button id="fault-reset" class="secondary">Revenir à la panne</button>
+        </div>
+        <p class="status" id="fault-note" role="status"></p>
+      </div>
+      <div class="side diagnosis">
+        <h3>Sur ta feuille</h3>
+        <p><b>Q3a</b> Quelles pièces bougent encore&nbsp;? Lesquelles restent immobiles&nbsp;?</p>
+        <p><b>Q3b</b> Entre quelles pièces le mouvement ne passe-t-il plus&nbsp;? Observe la chaîne pour trouver la cause.</p>
+        <p><b>Q3c</b> Note ta réparation, puis teste-la. La roue est-elle à nouveau entraînée&nbsp;? Explique ce qui a changé ou ce qui reste identique.</p>
+        <details id="repair-panel">
+          <summary>J’ai noté ma réponse, je teste</summary>
+          <label for="repair-choice">Réparation à essayer</label>
+          <select id="repair-choice">
+            <option value="">Choisir une réparation</option>
+            <option value="wheel">Remplacer la roue arrière</option>
+            <option value="chain">Replacer la chaîne sur le plateau</option>
+            <option value="sprocket">Remplacer le pignon</option>
+          </select>
+          <button id="repair-test" disabled>Appliquer et tester</button>
+          <p>Chaque essai repart du même vélo en panne.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="q4">
+    <h2><span>Q4</span>Comment le treuil soulève-t-il la charge&nbsp;?</h2>
+    <p>Lance le treuil. Suis le mouvement du moteur jusqu’à la charge et observe ce que devient le câble.</p>
+    <div class="split">
+      <div>
+        <div class="bench">
+          <svg id="winch" viewBox="0 0 680 365" role="img" aria-label="Treuil électrique avec moteur, engrenages, tambour, câble et charge"></svg>
+        </div>
+        <div class="buttons">
+          <button id="winch-play">Faire fonctionner le treuil</button>
+          <button id="winch-step" class="secondary">Pas à pas</button>
+          <button id="winch-reset" class="secondary">Revenir au départ</button>
+        </div>
+        <p class="status" id="winch-note" role="status"></p>
+      </div>
+      <div class="side">
+        <h3>Sur ta feuille</h3>
+        <p>Associe chaque fonction à une pièce du treuil.</p>
+        <ul>
+          <li>Convertir l’énergie électrique en mouvement.</li>
+          <li>Transmettre le mouvement.</li>
+          <li>Enrouler le câble.</li>
+        </ul>
+        <p>Utilise les trois noms de ta fiche.</p>
+        <strong>Moteur · Engrenages · Tambour</strong>
+      </div>
+    </div>
+  </section>
+  <button id="restart" class="secondary">Recommencer les quatre étapes</button>
+</main>
+<footer>5e · S08 · Technologie 2026–2027 · Cours : <a href="https://jmtechno.fr/508">jmtechno.fr/508</a></footer>
+</body>
+</html>
