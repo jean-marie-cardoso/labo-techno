@@ -4,7 +4,7 @@ const MAX_BYTES = 15 * 1024 * 1024;
 let library;
 
 function loadLibrary() {
-  library ??= import(new URL('pdf.mjs', PDF_BASE).href).then(pdfjs => {
+  if (!library) library = import(new URL('pdf.mjs', PDF_BASE).href).then(pdfjs => {
     pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdf.worker.mjs', PDF_BASE).href;
     return pdfjs;
   }).catch(error => { library = null; throw error; });
