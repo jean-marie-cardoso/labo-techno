@@ -10,6 +10,7 @@
   const DEFAULT_MESSAGE = 'MOINS DE BRUIT, MERCI.';
   const scriptBase = new URL('.', document.currentScript ? document.currentScript.src : location.href);
   const CORRECTION_VERSION = '20261215-1';
+  const BRIDGE_VERSION = '20261215-2';
   const FIRST_STATE_TIMEOUT = 15000;
   let socket = null;
   let connectionTimer = null;
@@ -30,6 +31,112 @@
   let correctionVersion = 0;
   let correctionViewer = null;
   let correctionModule = null;
+  let validFrames = 0;
+  let invalidFrames = 0;
+  let lastFrame = null;
+  let lastError = '';
+  let closeCode = null;
+  let diagnosticScript = null;
+  let diagnosticButton = null;
+
+  function rejectState(reason) {
+    invalidFrames++;
+    lastError = reason;
+    return false;
+  }
+
+  function acceptState(state) {
+    lastStateAt = performance.now();
+    retryCount = 0;
+    validFrames++;
+    lastError = '';
+    const timer = state.active && state.timer;
+    lastFrame = {
+      active: Boolean(state.active && state.remainingMs > 0),
+      remainingMs: Number.isFinite(state.remainingMs) ? Math.min(MAX_LIFETIME, state.remainingMs) : 0,
+      alarm: Boolean(state.active && state.alarm),
+      timer: timer && ['running', 'paused', 'finished'].includes(timer.state) && Number.isFinite(timer.remainingMs)
+        ? { state: timer.state, remainingMs: timer.remainingMs } : null
+    };
+    clearTimeout(connectionTimer);
+    connectionTimer = null;
+  }
+
+  function diagnosticSnapshot() {
+    const now = performance.now();
+    const age = validFrames ? Math.max(0, Math.round(now - lastStateAt)) : null;
+    const fresh = Boolean(lastFrame && lastFrame.active && age !== null && age < lastFrame.remainingMs);
+    const viewport = window.visualViewport;
+    const viewportLeft = viewport ? viewport.offsetLeft : 0;
+    const viewportTop = viewport ? viewport.offsetTop : 0;
+    const viewportWidth = viewport ? viewport.width : window.innerWidth;
+    const viewportHeight = viewport ? viewport.height : window.innerHeight;
+    const visible = element => {
+      if (!element || !element.isConnected || element.hidden) return false;
+      const style = getComputedStyle(element);
+      const bounds = element.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0 && bounds.width > 0 && bounds.height > 0
+        && bounds.right > viewportLeft && bounds.left < viewportLeft + viewportWidth && bounds.bottom > viewportTop && bounds.top < viewportTop + viewportHeight;
+    };
+    const hostVisible = visible(host);
+    const timer = lastFrame && lastFrame.timer;
+    let topElement = null;
+    if (timerBadge && timerBadge.isConnected) {
+      const bounds = timerBadge.getBoundingClientRect();
+      if (bounds.width && bounds.height) topElement = document.elementFromPoint(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+    }
+    const topTag = topElement && typeof topElement.closest === 'function' && topElement.closest('#classe-calme-diagnostic, #classe-calme-local-test')
+      ? 'DIAGNOSTIC' : topElement ? topElement.tagName : null;
+    return {
+      version: BRIDGE_VERSION,
+      activity: activityId(),
+      connection: navigator.onLine === false ? 'offline' : suspended ? 'suspended' : !socket ? 'closed' : socket.readyState === 0 ? 'connecting' : socket.readyState === 1 ? 'open' : 'closed',
+      online: navigator.onLine !== false,
+      validFrames, invalidFrames, lastFrameAgeMs: age,
+      active: fresh,
+      alarm: fresh && Boolean(lastFrame.alarm),
+      timer: timer ? { state: timer.state, remainingMs: timer.state === 'running' ? Math.max(0, Math.round(timer.remainingMs - age)) : timer.remainingMs } : null,
+      display: {
+        hostAttached: Boolean(host && host.isConnected), hostVisible,
+        signalVisible: hostVisible && visible(signal), timerVisible: hostVisible && visible(timerBadge),
+        fullscreenTag: document.fullscreenElement ? document.fullscreenElement.tagName : null,
+        containerTag: host && host.parentElement ? host.parentElement.tagName : null,
+        topElementTag: topTag
+      },
+      lastError, closeCode
+    };
+  }
+
+  const diagnosticAPI = Object.freeze({ snapshot: diagnosticSnapshot, reconnect: restart });
+  function openDiagnostic() {
+    if (window.ClasseCalmeDiagnostic) { window.ClasseCalmeDiagnostic.open(diagnosticAPI); return; }
+    if (diagnosticScript) return;
+    diagnosticScript = document.createElement('script');
+    const url = new URL('classe-calme-diagnostic.js', scriptBase);
+    url.searchParams.set('v', BRIDGE_VERSION);
+    diagnosticScript.src = url.href;
+    diagnosticScript.onload = () => {
+      if (window.ClasseCalmeDiagnostic) window.ClasseCalmeDiagnostic.open(diagnosticAPI);
+    };
+    diagnosticScript.onerror = () => {
+      lastError = 'Le diagnostic ne peut pas se charger.';
+      diagnosticScript.remove(); diagnosticScript = null;
+      if (diagnosticButton) diagnosticButton.textContent = 'Diagnostic indisponible — réessayer';
+    };
+    (document.head || document.documentElement).appendChild(diagnosticScript);
+  }
+  function mountDiagnostic() {
+    if (diagnosticButton || !document.body) return;
+    diagnosticButton = document.createElement('button');
+    diagnosticButton.id = 'labo-classe-calme-diagnostic-open';
+    diagnosticButton.type = 'button';
+    diagnosticButton.textContent = 'Liaison Classe calme';
+    diagnosticButton.title = 'Vérifier la réception des alertes et du minuteur';
+    diagnosticButton.style.cssText = 'font:inherit;font-size:12px;min-height:28px;padding:4px 8px;margin:12px;border:1px solid #cbd5e1;border-radius:6px;color:#425466;background:#fff;cursor:pointer';
+    diagnosticButton.addEventListener('click', openDiagnostic);
+    (document.querySelector('footer') || document.body).appendChild(diagnosticButton);
+    if (new URLSearchParams(location.search).get('diagnostic') === '1') openDiagnostic();
+  }
 
   function setCorrection(released) {
     const id = activityId();
@@ -82,7 +189,9 @@
     host.id = 'labo-classe-calme';
     host.style.cssText = 'all:initial!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:0!important;z-index:2147483647!important;pointer-events:none!important;display:none!important;';
     host.setAttribute('aria-hidden', 'true');
-    const root = host.attachShadow({ mode: 'open' });
+    let root;
+    try { root = host.attachShadow({ mode: 'open' }); }
+    catch (error) { host = null; throw error; }
     root.innerHTML = `<style>
       :host{color-scheme:light}
       *{box-sizing:border-box}
@@ -187,30 +296,27 @@
   }
 
   function receiveState(event) {
-    if (typeof event.data !== 'string' || event.data.length > 4096) return;
+    if (typeof event.data !== 'string' || event.data.length > 4096) return rejectState('Format de message non reconnu.');
     let state;
-    try { state = JSON.parse(event.data); } catch (_) { return; }
+    try { state = JSON.parse(event.data); } catch (_) { return rejectState('Message reçu illisible.'); }
     if (!state || state.type !== 'state' || state.v !== 1 ||
-        typeof state.active !== 'boolean' || typeof state.alarm !== 'boolean') return;
+        typeof state.active !== 'boolean' || typeof state.alarm !== 'boolean') return rejectState('Version ou type de message non reconnu.');
     if (!state.active) {
-      lastStateAt = performance.now();
-      retryCount = 0;
+      acceptState(state);
       hideSignal();
       return true;
     }
     if (typeof state.remainingMs !== 'number' || !Number.isFinite(state.remainingMs) ||
         (state.mode !== 'cover' && state.mode !== 'border') ||
-        typeof state.pulse !== 'boolean' || (state.message !== undefined && typeof state.message !== 'string')) return;
+        typeof state.pulse !== 'boolean' || (state.message !== undefined && typeof state.message !== 'string')) return rejectState('Informations du professeur incomplètes.');
     if (state.remainingMs <= 0) {
-      lastStateAt = performance.now();
-      retryCount = 0;
+      acceptState(state);
       hideSignal();
       return true;
     }
     const lifetime = Math.min(MAX_LIFETIME, state.remainingMs);
     const now = performance.now();
-    lastStateAt = now;
-    retryCount = 0;
+    acceptState(state);
     const validNotice = state.notice && typeof state.notice.text === 'string' && state.notice.text.trim() &&
       typeof state.notice.remainingMs === 'number' && Number.isFinite(state.notice.remainingMs) && state.notice.remainingMs > 0;
     const validTimer = state.timer && ['running', 'paused', 'finished'].includes(state.timer.state) &&
@@ -267,16 +373,21 @@
       url.searchParams.set('activity', activityId());
       const currentSocket = new WebSocket(url.href);
       socket = currentSocket;
-      connectionTimer = setTimeout(() => connectionLost(currentSocket), FIRST_STATE_TIMEOUT);
+      connectionTimer = setTimeout(() => {
+        lastError = 'Aucun état valide reçu en 15 secondes.';
+        connectionLost(currentSocket);
+      }, FIRST_STATE_TIMEOUT);
       currentSocket.onmessage = event => {
-        if (socket === currentSocket && receiveState(event)) {
-          clearTimeout(connectionTimer);
-          connectionTimer = null;
+        if (socket !== currentSocket) return;
+        try { receiveState(event); }
+        catch (error) {
+          lastError = 'Affichage impossible (' + String(error.name || 'Error').slice(0, 40) + ').';
         }
       };
-      currentSocket.onerror = () => connectionLost(currentSocket);
-      currentSocket.onclose = () => connectionLost(currentSocket);
-    } catch (_) {
+      currentSocket.onerror = () => { lastError = 'La liaison réseau est interrompue.'; connectionLost(currentSocket); };
+      currentSocket.onclose = event => { closeCode = event.code; connectionLost(currentSocket); };
+    } catch (error) {
+      lastError = 'Connexion impossible (' + String(error.name || 'Error').slice(0, 40) + ').';
       hideSignal();
       retry();
     }
@@ -315,5 +426,12 @@
     if (!socket || socket.readyState > 1 || !lastStateAt || performance.now() - lastStateAt > 15000) restart();
   });
   document.addEventListener('fullscreenchange', placeSignal);
+  document.addEventListener('keydown', event => {
+    if (!event.repeat && event.ctrlKey && event.altKey && (event.code === 'KeyC' || String(event.key).toLowerCase() === 'c')) {
+      event.preventDefault(); openDiagnostic();
+    }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountDiagnostic, { once: true });
+  else mountDiagnostic();
   connect();
 })();

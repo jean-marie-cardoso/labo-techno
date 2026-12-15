@@ -19,7 +19,9 @@ Une personne ouvrant cette même activité hors de la salle peut également rece
 
 Le pont d’alerte évite les opérateurs JavaScript non reconnus par Firefox ESR78. Une connexion sans premier état reçu est relancée après 15 secondes ; une alerte devenue périmée est cachée et sa liaison reprise. Aucun contrôle périodique ni requête supplémentaire lorsque la liaison fonctionne normalement ou que la classe est inactive.
 
-Contrôle développeur, avec Playwright et ses navigateurs installés : `node --test tests/classe-calme-browser.cjs`. Les tests Firefox et Chromium restent locaux et ne contactent pas le relais.
+Pour vérifier un poste élève : **Liaison Classe calme** en bas de l’activité, **Ctrl+Alt+C**, ou `?diagnostic=1`. **Tester l’écran** affiche un test local de 5 secondes ; **Copier le diagnostic** fournit le rapport, sans paramètres d’URL, fragment ni données d’élève. Le diagnostic ne transmet rien automatiquement ; **Reconnecter** relance seulement la liaison de ce poste.
+
+Contrôle développeur, avec Playwright et ses navigateurs installés : `node --test tests/classe-calme-browser.cjs tests/classe-calme-diagnostic.cjs`. Les tests Firefox et Chromium restent locaux et ne contactent pas le relais.
 
 Les données et modèles sont pédagogiques. Les expériences simulées ne prouvent pas la réalisation d’une fabrication ou d’une mesure réelle.
 
