@@ -18,17 +18,47 @@
 #measurements td.current{outline:2px solid #247569;outline-offset:-2px}
 #progress-text{font-weight:bold;font-size:16px}
 #lux-calc{font-size:19px;color:#164b42}
-#timeline{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0}
-#timeline span{border:1px solid #869d93;text-align:center;border-radius:5px;background:white;padding:9px 0;font-size:15px}
-#timeline .used{background:#176f64;color:white}
-#energy-length{width:100%;accent-color:var(--green)}
+
+#stage-3{font-variant-numeric:tabular-nums}
+#stage-3 h2{margin-bottom:8px}
+#stage-3 p{margin:6px 0}
+#stage-3 .intro{font-size:17px}
+.runs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:17px 0 12px}
+.run{border:1px solid #c8dcd4;background:#f2f7f4;padding:14px 18px;border-radius:12px}
+.run h3{margin:0;font-size:18px}
+.run-body{display:flex;align-items:center;gap:12px;margin:10px 0}
+.run-body svg{display:block;width:45%;max-width:205px}
+.runtime{color:#145c54;font-size:clamp(23px,2.4vw,32px);line-height:1.2;display:block;margin:4px 0}
+.run small{display:block;font-size:14px;color:#425f5a}
+.motor-state{font-weight:650;font-size:16px}
+.run.extra .motor-state,.run.extra .runtime{color:#8e490e}
+.track{height:15px;position:relative;background:#d8e5e0;border-radius:4px;overflow:hidden}
+.track span{background:#18776c;height:100%;position:absolute;left:0;top:0;width:0}
+.track .added{left:88.888889%;background:repeating-linear-gradient(120deg,#ad5109 0 5px,#e49036 5px 9px)}
+.energy-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.energy-actions button{font-size:16px;min-height:44px}
+#play-energy{min-width:190px}
+#energy-clock{flex:1;min-width:210px;display:flex;align-items:center;gap:10px}
+#energy-clock input{flex:1;min-width:75px;margin:0}
+#energy-sec{font-weight:bold;min-width:52px;text-align:right}
+#energy-prompt{margin:9px 0 14px;padding:10px 13px;font-weight:600}
+#energy-prompt.finish{background:#fff4e3;border-color:#ad5109}
+.energy-paper{border-top:1px solid var(--line);display:grid;grid-template-columns:2fr 3fr;gap:24px;padding-top:12px;font-size:16px}
+.energy-paper .rule{padding-right:18px;border-right:1px solid var(--line)}
+.energy-paper b{color:#155d55}
+.energy-paper h3{font-size:18px;margin:0}
+.energy-paper details{margin:6px 0 0;padding:0;background:none}
+.energy-paper summary{font-size:15px;color:var(--green)}
+@media(max-width:850px){.run{padding:10px}.run-body{gap:7px}.run h3{font-size:16px}.energy-paper{gap:12px}.runs{gap:10px}}
+@media(max-width:710px){.run-body{flex-direction:column;align-items:center;text-align:center}.run-body svg{width:96%;max-width:168px}.run h3{text-align:center}.run small{font-size:13px}.motor-state{font-size:14px}.run{padding:8px}.runs{gap:6px}#energy-clock{flex-basis:100%;order:-1}.energy-actions{gap:6px}.energy-actions button{padding:9px;font-size:14px}#play-energy{min-width:0;flex:1}.energy-paper{grid-template-columns:1fr}.energy-paper .rule{border-right:none;padding:0}.energy-paper h3{font-size:17px}}
+@media(max-width:480px){#stage-3{padding:12px}#stage-3 .intro{font-size:15px}.run h3{font-size:15px}.run-body{margin:6px 0}.run small{font-size:12px}.run .motor-state{display:block;min-height:2.8em;line-height:1.35}.run .runtime{font-size:22px}.energy-actions button{font-size:14px}.run{padding:6px}.run .bar-label{display:block;min-height:3em;line-height:1.3}}
 #stage-2 .status{min-height:3em}
 #stage-2 .actions{margin:12px 0}
 #stage-2 .readout{padding:10px}
 #stage-2 .readout p{margin:0}
 #stage-2 .scene svg{max-height:249px}
 button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-offset:3px}
-@media(max-width:620px){.livebox{padding:10px}#measurements{font-size:13px}#measurements :is(th,td){padding:8px 2px}#timeline{gap:2px}.component-grid button{font-size:13px;padding:8px 4px}#stage-0 .component-detail{min-height:0}#stage-0 .component-grid{gap:5px}}
+@media(max-width:620px){.livebox{padding:10px}#measurements{font-size:13px}#measurements :is(th,td){padding:8px 2px}.component-grid button{font-size:13px;padding:8px 4px}#stage-0 .component-detail{min-height:0}#stage-0 .component-grid{gap:5px}}
 #signal-info{margin-top:10px;font-size:17px;padding:14px 18px}
 #signal-info b{font-variant-numeric:tabular-nums;color:#d7ffae}
 #signal-info p{margin:5px 0 0}
@@ -125,7 +155,78 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
 <div><div class="scene"><svg viewBox="0 0 450 275" role="img" aria-label="Ouverture du volet pendant la mesure"><defs><linearGradient id="trial-metal" x2="0" y2="1"><stop stop-color="#e2e8e7"/><stop offset=".55" stop-color="#a8b7b3"/><stop offset="1" stop-color="#d2dcd8"/></linearGradient><pattern id="trial-slats" width="30" height="17" patternUnits="userSpaceOnUse"><rect width="30" height="17" fill="url(#trial-metal)"/><path d="M0 16.2H30" stroke="#71847c" stroke-width="1.2"/></pattern><clipPath id="trialClip"><rect x="96" y="54" width="259" height="189"/></clipPath></defs><rect width="450" height="275" fill="#edf2e9"/><rect x="81" y="38" width="289" height="219" rx="6" fill="#91a597"/><rect x="96" y="54" width="259" height="189" fill="#c7e0df"/><path d="M98 210L157 161L240 212L312 170L355 210V243H96Z" fill="#a6be99"/><path d="M226 54V243M96 150H355" stroke="#e8efdf" stroke-width="8"/><g clip-path="url(#trialClip)"><rect id="trial-blind" x="96" y="54" width="259" height="189" fill="url(#trial-slats)"/><rect id="trial-bottom" x="96" y="237" width="259" height="6" fill="#698077"/></g><rect x="72" y="19" width="308" height="32" rx="6" fill="#aebcad" stroke="#738b7d"/><circle id="trial-limit" cx="383" cy="63" r="7" fill="#80958a"/><text class="svg-small" x="20" y="269">Départ : volet fermé · Arrêt : ouverture complète</text></svg></div><div class="readout"><small>Chronomètre · temps simulé</small><strong><span id="trial-time">0,0</span> s</strong><p id="trial-phase">Prêt. Choisis la batterie et le numéro d’essai.</p></div><output id="trial-result" class="status result" aria-live="polite">La prochaine durée apparaîtra dans la case encadrée.</output></div></div>
 <div class="instruction"><div class="question-row"><strong>Q5</strong><p>Définis l’instrument, le départ, l’arrêt et deux conditions identiques. Recopie ensuite les <b>six durées</b> avec leur unité dans ton tableau.</p></div><div class="question-row"><strong>Q6</strong><p>Il faut <b>8,0 s au maximum à chaque essai</b>. Quelle série convient ? Cite toutes les durées qui dépassent la limite. Une moyenne inférieure à 8,0 s suffit-elle si un essai dépasse 8,0 s ? Justifie.</p></div></div>
 </section>
-<section class="stage panel" id="stage-3" hidden><span class="step">Q7 · RELIER DURÉE ET ÉNERGIE</span><h2>Une ouverture plus longue consomme-t-elle plus ?</h2><p>Pour comparer, on garde la même puissance électrique : <b>12 W</b>. Calcule l’énergie utilisée pendant deux durées d’ouverture.</p><div class="units"><div><b>E</b><span>Énergie en joules (J)</span></div><div><b>P</b><span>Puissance en watts (W)</span></div><div><b>t</b><span>Durée en secondes (s)</span></div></div><p class="formula"><b>E = P × t</b> &nbsp;·&nbsp; Multiplie la puissance par la durée.</p><div class="livebox"><label for="energy-length"><b>Durée de fonctionnement du moteur</b> · <output id="energy-sec"></output></label><div id="timeline" aria-hidden="true"></div><input id="energy-length" type="range" min="1" max="10" value="3"><p id="energy-work"></p><p>Chaque case verte correspond à une seconde de fonctionnement à 12 W, soit 12 J. Passe de 8 à 9 s. Combien de cases s’ajoutent ?</p></div><div class="instruction"><div class="question-row"><strong>Q7</strong><p>Calcule l’énergie pour <b>8 s</b>, puis pour <b>9 s</b>. Soustrais les deux énergies pour trouver le supplément en joules. Explique le lien entre la durée et l’énergie utilisée, à puissance égale.</p></div></div></section>
+<section class="stage panel" id="stage-3" hidden>
+<span class="step">Q7 · DURÉE ET ÉNERGIE</span>
+<h2>De 8 à 9 secondes, combien de joules en plus ?</h2>
+<p class="intro">Reprenons deux durées de Q5. Le même volet s’ouvre en <b>8 s</b> ou en <b>9 s</b>. Pour comparer les deux essais, on suppose que la puissance du moteur reste à <b>12 W</b> tant qu’il tourne.</p>
+<div class="runs"><div class="run" id="run-A">
+ <h3>Ouverture A · 8 s</h3>
+ <div class="run-body">
+ <svg viewBox="0 0 210 145" aria-hidden="true">
+ <defs>
+  <linearGradient id="skyA" x2="0" y2="1"><stop stop-color="#b3dcea"/><stop offset="1" stop-color="#f8efcd"/></linearGradient>
+  <linearGradient id="slatA" x2="0" y2="1"><stop stop-color="#f0f3f1"/><stop offset="1" stop-color="#a1b7b3"/></linearGradient>
+  <pattern id="slatsA" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="url(#slatA)"/><path d="M0 9.5H12" stroke="#667e77"/></pattern>
+ </defs>
+ <rect x="14" y="13" width="182" height="123" rx="3" fill="#64807a"/>
+ <rect x="22" y="22" width="166" height="106" fill="url(#skyA)"/>
+ <circle cx="153" cy="50" r="15" fill="#fff3b3"/>
+ <path d="M22 96L66 59L128 105L169 81L188 93V128H22Z" fill="#88b1a3"/>
+ <path d="M22 107Q66 90 107 110T188 104V128H22Z" fill="#528778"/>
+ <path d="M105 22V128M22 77H188" stroke="#fff" stroke-width="5"/>
+ <rect id="shade-A" x="22" y="22" width="166" height="106" fill="url(#slatsA)"/>
+ <rect id="rail-A" x="22" y="123" width="166" height="5" fill="#294f4a"/>
+ <rect x="9" y="3" width="192" height="20" rx="4" fill="#355751"/>
+ <rect x="9" y="132" width="192" height="7" rx="2" fill="#839c93"/>
+ <circle id="led-A" cx="188" cy="13" r="4.5" fill="#bed0c9"/>
+ </svg>
+ <div><small>Durée de marche</small><b class="runtime" id="time-A">0 s</b>
+ <span class="motor-state" id="state-A">Moteur à l’arrêt</span></div>
+ </div>
+ <small class="bar-label">Énergie consommée depuis le départ</small>
+ <div class="track" aria-hidden="true"><span id="bar-A"></span><span class="added" id="extra-A"></span></div>
+</div><div class="run" id="run-B">
+ <h3>Ouverture B · 9 s</h3>
+ <div class="run-body">
+ <svg viewBox="0 0 210 145" aria-hidden="true">
+ <defs>
+  <linearGradient id="skyB" x2="0" y2="1"><stop stop-color="#b3dcea"/><stop offset="1" stop-color="#f8efcd"/></linearGradient>
+  <linearGradient id="slatB" x2="0" y2="1"><stop stop-color="#f0f3f1"/><stop offset="1" stop-color="#a1b7b3"/></linearGradient>
+  <pattern id="slatsB" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="url(#slatB)"/><path d="M0 9.5H12" stroke="#667e77"/></pattern>
+ </defs>
+ <rect x="14" y="13" width="182" height="123" rx="3" fill="#64807a"/>
+ <rect x="22" y="22" width="166" height="106" fill="url(#skyB)"/>
+ <circle cx="153" cy="50" r="15" fill="#fff3b3"/>
+ <path d="M22 96L66 59L128 105L169 81L188 93V128H22Z" fill="#88b1a3"/>
+ <path d="M22 107Q66 90 107 110T188 104V128H22Z" fill="#528778"/>
+ <path d="M105 22V128M22 77H188" stroke="#fff" stroke-width="5"/>
+ <rect id="shade-B" x="22" y="22" width="166" height="106" fill="url(#slatsB)"/>
+ <rect id="rail-B" x="22" y="123" width="166" height="5" fill="#294f4a"/>
+ <rect x="9" y="3" width="192" height="20" rx="4" fill="#355751"/>
+ <rect x="9" y="132" width="192" height="7" rx="2" fill="#839c93"/>
+ <circle id="led-B" cx="188" cy="13" r="4.5" fill="#bed0c9"/>
+ </svg>
+ <div><small>Durée de marche</small><b class="runtime" id="time-B">0 s</b>
+ <span class="motor-state" id="state-B">Moteur à l’arrêt</span></div>
+ </div>
+ <small class="bar-label">Énergie consommée depuis le départ</small>
+ <div class="track" aria-hidden="true"><span id="bar-B"></span><span class="added" id="extra-B"></span></div>
+</div></div>
+<div class="energy-actions">
+ <button id="play-energy">Lancer les deux essais</button>
+ <button class="secondary" id="reset-energy">Recommencer</button>
+ <label id="energy-clock" for="energy-length">Temps écoulé <input id="energy-length" type="range" min="0" max="9" step="0.1" value="0"><output id="energy-sec" for="energy-length">0 s</output></label>
+</div>
+<output class="status" id="energy-prompt" aria-live="polite"></output>
+<div class="energy-paper">
+ <div class="rule"><h3>E = P × t</h3>
+ <p>Multiplie la puissance <b>P</b> en watts (W) par la durée de marche <b>t</b> en secondes (s). Tu obtiens l’énergie <b>E</b> en joules (J).</p>
+ <details id="energy-help"><summary>Un exemple pour 3 secondes</summary><p>À 12 W, le moteur utilise 12 J par seconde. En 3 s, il utilise 12 × 3 = 36 J.</p></details></div>
+ <div><h3>Q7 · Sur papier</h3>
+ <p><b>a.</b> Calcule l’énergie consommée pour l’ouverture A (8 s), puis pour B (9 s). Écris les deux calculs avec leurs unités.</p>
+ <p><b>b.</b> Calcule la différence en joules (énergie de B − énergie de A). Déplace le curseur de 8 à 9 s. Pourquoi le moteur consomme-t-il plus d’énergie pour B alors que sa puissance reste la même ?</p></div>
+</div>
+</section>
 <section class="stage panel" id="stage-4" hidden><span class="step">Q8 · OBSERVER LES ENGRENAGES</span><h2>Deux roues dentées, deux vitesses</h2><p>La petite roue entraîne la grande. Observe leur sens de rotation et compte les tours.</p><div class="two"><div class="scene"><svg id="gear-scene" viewBox="0 0 570 370" role="img" aria-label="Deux roues dentées en prise : petite roue de 10 dents, grande roue de 30 dents"><rect width="570" height="370" fill="#f0f4ed"/><text class="svg-label" x="142" y="28" text-anchor="middle">10 dents</text><text class="svg-label" x="310" y="28" text-anchor="middle">30 dents</text><g transform="translate(142 184)"><g id="gear-small"></g><circle r="8" fill="#f0f4ed" stroke="#52675c" stroke-width="4"/></g><g transform="translate(310 184)"><g id="gear-big"></g><circle r="13" fill="#f0f4ed" stroke="#52675c" stroke-width="5"/></g><text class="svg-small" x="92" y="348">Roue d’entrée</text><text class="svg-small" x="265" y="348">Roue de sortie</text></svg></div><div><div class="arrow-process"><div><span>Petite roue</span><b id="small-turns">0,0</b><span>tour(s)</span></div><span aria-hidden="true">→</span><div><span>Grande roue</span><b id="big-turns">0,0</b><span>tour(s)</span></div></div><div class="actions"><button id="run-gears">Lancer 3 tours</button><button class="secondary" id="step-gear">Avancer d’un tour</button><button id="reset-gears" class="secondary">Recommencer</button></div><output class="status gear-status" id="gear-status" aria-live="polite">Suis le repère blanc sur chaque roue.</output><p class="formula"><b>Tours de sortie = tours d’entrée × dents de la petite roue ÷ dents de la grande roue</b></p></div></div><div class="instruction"><div class="question-row"><strong>Q8</strong><p>Calcule les tours de la grande roue pour trois tours de la petite. Observe les sens de rotation pour t’aider. À l’entrée et à la sortie : rotation ou déplacement en ligne droite ? Justifie s’il s’agit d’une transmission ou d’une transformation du type de mouvement.</p></div></div></section>
 <div class="paging"><button class="secondary" id="previous" disabled>← Étape précédente</button><span id="step-count">Étape 1 sur 5</span><button id="next">Étape suivante →</button></div><button class="secondary" id="restart">Tout recommencer et effacer les mesures</button>
 </main><footer>3e · S07 · Technologie 2026–2027 · Réponses sur papier.<br><a href="https://jmtechno.fr/307">Cours · jmtechno.fr/307</a></footer>
@@ -189,13 +290,57 @@ function lockTrial(locked){trialRunning=locked;for(const id of ['battery','trial
 function resetTrial(){cancelAnimationFrame(trialFrame);lockTrial(false);drawTrial(0,0);$('trial-phase').textContent='Prêt. Choisis la batterie et le numéro d’essai.';$('trial-result').textContent='La dernière mesure apparaîtra ici. Recopie-la dans le tableau de Q5.';}
 function launchTrial(){cancelAnimationFrame(trialFrame);const state=$('battery').value,index=+$('trial').value,duration=times[state][index],start=performance.now();lockTrial(true);drawTrial(0,0);$('trial-phase').textContent='Ouverture en cours… affichage accéléré ×2.';$('trial-result').textContent='Le chronomètre tourne. Attends l’ouverture complète.';function tick(now){const elapsed=Math.max(0,Math.min(duration,(now-start)/1000*2));drawTrial(elapsed/duration,elapsed);if(elapsed<duration)trialFrame=requestAnimationFrame(tick);else{const cell=cells[trialIndex()];cell.textContent=fmt(duration)+' s';cell.classList.add('done');lockTrial(false);$('trial-phase').textContent='Ouverture complète. Chronomètre arrêté.';$('trial-result').textContent=`Batterie ${state==='charged'?'chargée':'faible'} · essai ${index+1} : ${fmt(duration)} s. Recopie cette durée dans ton tableau.`;}}trialFrame=requestAnimationFrame(tick);}
 $('launch').onclick=launchTrial;$('reset-trial').onclick=resetTrial;$('battery').onchange=resetTrial;$('trial').onchange=resetTrial;
-function setEnergy(seconds){
- $('energy-length').value=seconds;
- $('energy-sec').textContent=seconds+' s';
- $('energy-work').textContent='Calcul à poser en joules : 12 × '+seconds;
- $('timeline').innerHTML=Array.from({length:10},(_,i)=>'<span class="'+(i<seconds?'used':'')+'">'+(i+1)+'</span>').join('');
+// Deux ouvertures du même volet, synchronisées pour comparer les durées.
+let energyFrame=0, energyTime=0;
+const energySeconds=n=>String(n).replace('.',',')+' s';
+function drawEnergy(seconds){
+ energyTime=Math.min(9,Math.max(0,Math.round(seconds*10)/10));
+ $('energy-length').value=energyTime;
+ $('energy-sec').textContent=energySeconds(energyTime);
+ $('energy-length').setAttribute('aria-valuetext',energySeconds(energyTime));
+ for(const [id,duration] of [['A',8],['B',9]]){
+  const elapsed=Math.min(energyTime,duration);
+  const height=106*(1-elapsed/duration);
+  const done=elapsed>=duration;
+  $('shade-'+id).setAttribute('height',height);
+  $('rail-'+id).setAttribute('y',22+Math.max(0,height-5));
+  $('rail-'+id).setAttribute('height',Math.min(5,height));
+  $('time-'+id).textContent=energySeconds(elapsed);
+  $('state-'+id).textContent=done?'Moteur arrêté':elapsed===0?'Prêt à démarrer':'En marche · 12 W';
+  $('led-'+id).setAttribute('fill',done?'#a1f0ce':elapsed===0?'#bed0c9':'#ffce67');
+  $('bar-'+id).style.width=Math.min(8,elapsed)/9*100+'%';
+  $('extra-'+id).style.width=Math.max(0,elapsed-8)/9*100+'%';
+  $('run-'+id).classList.toggle('extra',elapsed>=8 && id==='B');
+ }
 }
-$('energy-length').oninput=e=>setEnergy(Number(e.target.value));setEnergy(3);
+function energyControls(){
+ const t=energyTime,playing=!!energyFrame;
+ $('play-energy').textContent=playing?'Pause':t===0?'Lancer les deux essais':t===9?'Rejouer les deux essais':t===8?'Voir la dernière seconde':'Continuer';
+ $('energy-prompt').classList.toggle('finish',t===9);
+ $('energy-prompt').textContent=t===0?'Lance les deux essais. À 8 s, la simulation fera une pause. Observe les volets et les barres d’énergie.':
+ t===9?'Les deux ouvertures sont terminées. Que représente la partie hachurée de la barre B ?':
+ t===8 && !playing?'Pause à 8 s. Quel volet doit encore monter ? Quelle barre va s’allonger ? Vérifie en lançant la dernière seconde.':
+ t>=8?'Observe la barre qui continue de grandir entre 8 et 9 s.':
+ playing?'Les moteurs tournent à la même puissance. Compare les barres d’énergie.':'Simulation en pause. Déplace le curseur ou clique sur « Continuer ».';
+}
+function setEnergy(seconds){
+ cancelAnimationFrame(energyFrame);energyFrame=0;drawEnergy(seconds);energyControls();
+}
+$('energy-length').oninput=e=>setEnergy(Number(e.target.value));
+$('reset-energy').onclick=()=>setEnergy(0);
+$('play-energy').onclick=()=>{
+ if(energyFrame){setEnergy(energyTime);return}
+ if(energyTime>=9)drawEnergy(0);
+ const start=performance.now(),from=energyTime,target=from<8?8:9;
+ function advance(now){
+  const t=from+Math.max(0,now-start)/1000;
+  if(t>=target){setEnergy(target);return}
+  drawEnergy(Math.floor(t*10)/10);
+  energyFrame=requestAnimationFrame(advance);
+ }
+ energyFrame=requestAnimationFrame(advance);energyControls();
+};
+setEnergy(0);
 // Roues de même module : rayons primitifs 42 et 126, entraxe 168.
 function gearPath(teeth,pitch){const mod=2*pitch/teeth,root=pitch-1.15*mod,tip=pitch+mod,points=[];for(let i=0;i<teeth;i++){for(const [phase,r] of [[-.5,root],[-.30,root],[-.20,pitch],[-.13,tip],[.13,tip],[.20,pitch],[.30,root],[.5,root]]){const a=(i+phase)*Math.PI*2/teeth;points.push([r*Math.cos(a),r*Math.sin(a)]);}}return 'M'+points.map(p=>p.map(v=>v.toFixed(2)).join(',')).join('L')+'Z';}
 function buildGear(id,teeth,pitch,color){$(id).innerHTML=`<path d="${gearPath(teeth,pitch)}" fill="${color}" stroke="#4f6658" stroke-width="2"/><circle r="${pitch*.67}" fill="none" stroke="#ffffff44" stroke-width="3"/><path d="M0 0H${pitch*.7}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="${pitch*.74}" cy="0" r="5" fill="#fff"/>`;}
@@ -223,7 +368,7 @@ function turnGears(single){
 }
 $('run-gears').onclick=()=>turnGears(false);$('step-gear').onclick=()=>turnGears(true);
 $('reset-gears').onclick=resetGears;
-let step=0;function showStep(n,scroll=true){step=Math.max(0,Math.min(4,n));document.querySelectorAll('.stage').forEach((p,i)=>p.hidden=i!==step);document.querySelectorAll('[data-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));$('previous').disabled=step===0;$('next').disabled=step===4;$('step-count').textContent=`Étape ${step+1} sur 5`;if(scroll)document.querySelector('nav').scrollIntoView({block:'start'});}
+let step=0;function showStep(n,scroll=true){if(step===3&&n!==3&&energyFrame)setEnergy(energyTime);step=Math.max(0,Math.min(4,n));document.querySelectorAll('.stage').forEach((p,i)=>p.hidden=i!==step);document.querySelectorAll('[data-step]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===step)));$('previous').disabled=step===0;$('next').disabled=step===4;$('step-count').textContent=`Étape ${step+1} sur 5`;if(scroll)document.querySelector('nav').scrollIntoView({block:'start'});}
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>showStep(+b.dataset.step));$('previous').onclick=()=>showStep(step-1);$('next').onclick=()=>showStep(step+1);
-$('restart').onclick=()=>{cancelAnimationFrame(blindFrame);blindMoving=false;position=0;drawBlind();$('display-text').textContent='FERMÉ';$('blind-status').textContent='Volet fermé. La fin de course basse est activée.';selectComponent(0);setLux(0);cells.forEach(c=>{c.textContent='—';c.classList.remove('done')});setEnergy(3);$('battery').value='charged';$('trial').value='0';resetTrial();resetGears();showStep(0);};selectComponent(0);drawBlind();setLux(0);resetTrial();resetGears();
+$('restart').onclick=()=>{cancelAnimationFrame(blindFrame);blindMoving=false;position=0;drawBlind();$('display-text').textContent='FERMÉ';$('blind-status').textContent='Volet fermé. La fin de course basse est activée.';selectComponent(0);setLux(0);cells.forEach(c=>{c.textContent='—';c.classList.remove('done')});setEnergy(0);$('energy-help').open=false;$('battery').value='charged';$('trial').value='0';resetTrial();resetGears();showStep(0);};selectComponent(0);drawBlind();setLux(0);resetTrial();resetGears();
 </script></body></html>
