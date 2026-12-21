@@ -168,8 +168,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
 </section>
 <section class="stage panel" id="stage-3" hidden>
 <span class="step">Q7 · DURÉE ET ÉNERGIE</span>
-<h2>Deux secondes de plus, combien de joules en plus ?</h2>
-<p class="intro">Compare deux ouvertures du même volet. Pour A, le moteur tourne <b>8 s</b>. Pour B, il tourne <b>10 s</b>. Dans les deux cas, on suppose que sa puissance reste à <b>12 W</b> tant qu’il tourne.</p>
+<h2>Deux secondes de plus par jour, quel écart sur 30 jours&nbsp;?</h2>
+<p class="intro">Le volet s’ouvre <b>une fois par jour</b>. L’animation montre une seule ouverture. Elle dure <b>8 s</b> dans le cas A et <b>10 s</b> dans le cas B. Dans les deux cas, le moteur fonctionne à <b>12 W</b>.</p>
 <div class="runs"><div class="run" id="run-A">
  <h3><span>Ouverture A · 8 s</span><span class="phase" id="phase-A"></span></h3>
  <div class="run-body">
@@ -230,12 +230,15 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
 </div>
 <output class="status" id="energy-prompt" aria-live="polite"></output>
 <div class="energy-paper">
- <div class="rule"><h3>E = P × t</h3>
- <p>Multiplie la puissance <b>P</b> en watts (W) par la durée de marche <b>t</b> en secondes (s). Tu obtiens l’énergie <b>E</b> en joules (J).</p>
- <details id="energy-help"><summary>Un exemple pour 3 secondes</summary><p>À 12 W, le moteur utilise 12 J par seconde. En 3 s, il utilise 12 × 3 = 36 J.</p></details></div>
- <div><h3>Q7 · Sur papier</h3>
- <p><b>a.</b> Calcule l’énergie consommée pour l’ouverture A (8 s), puis pour B (10 s). Écris les deux calculs avec leurs unités.</p>
- <p><b>b.</b> Calcule la différence en joules (énergie de B − énergie de A). Observe ce qui se passe entre 8 et 10 s. Pourquoi le moteur consomme-t-il plus d’énergie pour B alors que sa puissance reste la même ?</p></div>
+ <div class="rule"><h3>Des watts aux wattheures</h3>
+ <p>La puissance se mesure en <b>watts (W)</b>. Pour trouver l’énergie en <b>wattheures (Wh)</b>, multiplie la puissance par la durée en heures.</p>
+ <p>Une heure dure <b>3 600 s</b>. Si tu utilises des secondes, divise donc le produit par 3 600.</p>
+ <details id="energy-help"><summary>Exemple avec une lampe de 3 W</summary><p>En 30 jours, une lampe allumée 20 s par jour fonctionne 30 × 20 = 600 s. Elle consomme 3 × 600 ÷ 3 600 = <b>0,5 Wh</b>.</p></details></div>
+ <div><h3>Q7 · Sur ta feuille, pour 30 ouvertures</h3>
+ <p><b>a.</b> Multiplie chaque durée d’ouverture par 30. Calcule ensuite l’énergie consommée pour A puis pour B. Écris les calculs avec les unités.</p>
+ <p><b>Énergie (Wh) = 12 × durée totale (s) ÷ 3 600</b></p>
+ <p><b>b.</b> Combien de Wh le moteur consomme-t-il en plus dans le cas B ? Soustrais l’énergie de A à celle de B. Explique l’écart en observant les deux dernières secondes.</p>
+ <p>Sur la facture d’électricité, <b>1 kilowattheure (kWh) = 1 000 Wh</b>.</p></div>
 </div>
 </section>
 <section class="stage panel" id="stage-4" hidden><span class="step">Q8 · OBSERVER LES ENGRENAGES</span><h2>Deux roues dentées, deux vitesses</h2><p>La petite roue entraîne la grande. Observe leur sens de rotation et compte les tours.</p><div class="two"><div class="scene"><svg id="gear-scene" viewBox="0 0 570 370" role="img" aria-label="Deux roues dentées en prise : petite roue de 10 dents, grande roue de 30 dents"><rect width="570" height="370" fill="#f0f4ed"/><text class="svg-label" x="142" y="28" text-anchor="middle">10 dents</text><text class="svg-label" x="310" y="28" text-anchor="middle">30 dents</text><g transform="translate(142 184)"><g id="gear-small"></g><circle r="8" fill="#f0f4ed" stroke="#52675c" stroke-width="4"/></g><g transform="translate(310 184)"><g id="gear-big"></g><circle r="13" fill="#f0f4ed" stroke="#52675c" stroke-width="5"/></g><text class="svg-small" x="92" y="348">Roue d’entrée</text><text class="svg-small" x="265" y="348">Roue de sortie</text></svg></div><div><div class="arrow-process"><div><span>Petite roue</span><b id="small-turns">0,0</b><span>tour(s)</span></div><span aria-hidden="true">→</span><div><span>Grande roue</span><b id="big-turns">0,0</b><span>tour(s)</span></div></div><div class="actions"><button id="run-gears">Lancer 3 tours</button><button class="secondary" id="step-gear">Avancer d’un tour</button><button id="reset-gears" class="secondary">Recommencer</button></div><output class="status gear-status" id="gear-status" aria-live="polite">Suis le repère blanc sur chaque roue.</output><p class="formula"><b>Tours de sortie = tours d’entrée × dents de la petite roue ÷ dents de la grande roue</b></p></div></div><div class="instruction"><div class="question-row"><strong>Q8</strong><p>Calcule les tours de la grande roue pour trois tours de la petite. Observe les sens de rotation pour t’aider. À l’entrée et à la sortie : rotation ou déplacement en ligne droite ? Justifie s’il s’agit d’une transmission ou d’une transformation du type de mouvement.</p></div></div></section>
@@ -329,8 +332,8 @@ function energyControls(){
  const t=energyTime,playing=!!energyFrame;
  $('play-energy').textContent=playing?'Pause':t===0?'Lancer les deux essais':t===10?'Revoir de 8 à 10 s':t===8?'Voir les 2 dernières secondes':'Continuer';
  $('energy-prompt').classList.toggle('finish',t===10);
- $('energy-prompt').textContent=t===10?'Le moteur a tourné 2 s de plus pour B. La partie orange montre l’énergie consommée pendant ces 2 s. Combien de joules cela représente-t-il ?':
- t===8 && !playing?'À 8 s, les deux essais ont consommé la même énergie. Dans quel essai le moteur tourne-t-il encore ?':
+ $('energy-prompt').textContent=t===10?'Pour B, le moteur tourne 2 s de plus. La partie orange montre l’énergie consommée pendant ces 2 s. Imagine que le volet s’ouvre ainsi chaque matin.':
+ t===8 && !playing?'À 8 s, le moteur a consommé autant d’énergie dans les deux cas. Dans quel cas tourne-t-il encore ?':
  t>=8?'Observe le volet B. La partie orange montre l’énergie consommée depuis l’arrêt du moteur de A.':
  playing?'Les deux moteurs fonctionnent à 12 W. Observe la position des volets.':
  t===0?'Lance les deux essais. La simulation fera une pause à 8 s.':'Simulation en pause. Déplace le curseur ou clique sur « Continuer ».';
