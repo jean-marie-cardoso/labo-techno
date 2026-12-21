@@ -32,9 +32,20 @@
 .run small{display:block;font-size:14px;color:#425f5a}
 .motor-state{font-weight:650;font-size:16px}
 .run.extra .motor-state,.run.extra .runtime{color:#8e490e}
-.track{height:15px;position:relative;background:#d8e5e0;border-radius:4px;overflow:hidden}
+.run.extra{background:#fff5e5;border-color:#b75105;box-shadow:inset 0 0 0 1px #b75105}
+.run.extra #rail-B{fill:#953f04}
+.run.extra #shade-B{fill:#ffa640}
+.run h3{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;line-height:1.35}
+.run .phase{font-size:15px;font-weight:700;color:white;padding:3px 9px;background:#15675d;border-radius:4px}
+.run .phase:empty{visibility:hidden}
+.run .phase:empty:after{content:' '}
+.run.extra .phase{background:#9e4405}
+.run{display:flex;flex-direction:column}
+.run .bar-label{margin-top:auto}
+@media(max-width:850px){.run h3{flex-direction:column}.run .phase{font-size:13px;padding:3px 5px}}
+.track{height:21px;position:relative;background:#d8e5e0;border-radius:4px;overflow:hidden}
 .track span{background:#18776c;height:100%;position:absolute;left:0;top:0;width:0}
-.track .added{left:88.888889%;background:repeating-linear-gradient(120deg,#ad5109 0 5px,#e49036 5px 9px)}
+.track .added{left:80%;background:repeating-linear-gradient(120deg,#ad5109 0 5px,#e49036 5px 9px)}
 .energy-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .energy-actions button{font-size:16px;min-height:44px}
 #play-energy{min-width:190px}
@@ -157,10 +168,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
 </section>
 <section class="stage panel" id="stage-3" hidden>
 <span class="step">Q7 · DURÉE ET ÉNERGIE</span>
-<h2>De 8 à 9 secondes, combien de joules en plus ?</h2>
-<p class="intro">Reprenons deux durées de Q5. Le même volet s’ouvre en <b>8 s</b> ou en <b>9 s</b>. Pour comparer les deux essais, on suppose que la puissance du moteur reste à <b>12 W</b> tant qu’il tourne.</p>
+<h2>Deux secondes de plus, combien de joules en plus ?</h2>
+<p class="intro">Compare deux ouvertures du même volet. Pour A, le moteur tourne <b>8 s</b>. Pour B, il tourne <b>10 s</b>. Dans les deux cas, on suppose que sa puissance reste à <b>12 W</b> tant qu’il tourne.</p>
 <div class="runs"><div class="run" id="run-A">
- <h3>Ouverture A · 8 s</h3>
+ <h3><span>Ouverture A · 8 s</span><span class="phase" id="phase-A"></span></h3>
  <div class="run-body">
  <svg viewBox="0 0 210 145" aria-hidden="true">
  <defs>
@@ -186,7 +197,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
  <small class="bar-label">Énergie consommée depuis le départ</small>
  <div class="track" aria-hidden="true"><span id="bar-A"></span><span class="added" id="extra-A"></span></div>
 </div><div class="run" id="run-B">
- <h3>Ouverture B · 9 s</h3>
+ <h3><span>Ouverture B · 10 s</span><span class="phase" id="phase-B"></span></h3>
  <div class="run-body">
  <svg viewBox="0 0 210 145" aria-hidden="true">
  <defs>
@@ -215,7 +226,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
 <div class="energy-actions">
  <button id="play-energy">Lancer les deux essais</button>
  <button class="secondary" id="reset-energy">Recommencer</button>
- <label id="energy-clock" for="energy-length">Temps écoulé <input id="energy-length" type="range" min="0" max="9" step="0.1" value="0"><output id="energy-sec" for="energy-length">0 s</output></label>
+ <label id="energy-clock" for="energy-length">Temps écoulé <input id="energy-length" type="range" min="0" max="10" step="0.1" value="0"><output id="energy-sec" for="energy-length">0 s</output></label>
 </div>
 <output class="status" id="energy-prompt" aria-live="polite"></output>
 <div class="energy-paper">
@@ -223,8 +234,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
  <p>Multiplie la puissance <b>P</b> en watts (W) par la durée de marche <b>t</b> en secondes (s). Tu obtiens l’énergie <b>E</b> en joules (J).</p>
  <details id="energy-help"><summary>Un exemple pour 3 secondes</summary><p>À 12 W, le moteur utilise 12 J par seconde. En 3 s, il utilise 12 × 3 = 36 J.</p></details></div>
  <div><h3>Q7 · Sur papier</h3>
- <p><b>a.</b> Calcule l’énergie consommée pour l’ouverture A (8 s), puis pour B (9 s). Écris les deux calculs avec leurs unités.</p>
- <p><b>b.</b> Calcule la différence en joules (énergie de B − énergie de A). Déplace le curseur de 8 à 9 s. Pourquoi le moteur consomme-t-il plus d’énergie pour B alors que sa puissance reste la même ?</p></div>
+ <p><b>a.</b> Calcule l’énergie consommée pour l’ouverture A (8 s), puis pour B (10 s). Écris les deux calculs avec leurs unités.</p>
+ <p><b>b.</b> Calcule la différence en joules (énergie de B − énergie de A). Observe ce qui se passe entre 8 et 10 s. Pourquoi le moteur consomme-t-il plus d’énergie pour B alors que sa puissance reste la même ?</p></div>
 </div>
 </section>
 <section class="stage panel" id="stage-4" hidden><span class="step">Q8 · OBSERVER LES ENGRENAGES</span><h2>Deux roues dentées, deux vitesses</h2><p>La petite roue entraîne la grande. Observe leur sens de rotation et compte les tours.</p><div class="two"><div class="scene"><svg id="gear-scene" viewBox="0 0 570 370" role="img" aria-label="Deux roues dentées en prise : petite roue de 10 dents, grande roue de 30 dents"><rect width="570" height="370" fill="#f0f4ed"/><text class="svg-label" x="142" y="28" text-anchor="middle">10 dents</text><text class="svg-label" x="310" y="28" text-anchor="middle">30 dents</text><g transform="translate(142 184)"><g id="gear-small"></g><circle r="8" fill="#f0f4ed" stroke="#52675c" stroke-width="4"/></g><g transform="translate(310 184)"><g id="gear-big"></g><circle r="13" fill="#f0f4ed" stroke="#52675c" stroke-width="5"/></g><text class="svg-small" x="92" y="348">Roue d’entrée</text><text class="svg-small" x="265" y="348">Roue de sortie</text></svg></div><div><div class="arrow-process"><div><span>Petite roue</span><b id="small-turns">0,0</b><span>tour(s)</span></div><span aria-hidden="true">→</span><div><span>Grande roue</span><b id="big-turns">0,0</b><span>tour(s)</span></div></div><div class="actions"><button id="run-gears">Lancer 3 tours</button><button class="secondary" id="step-gear">Avancer d’un tour</button><button id="reset-gears" class="secondary">Recommencer</button></div><output class="status gear-status" id="gear-status" aria-live="polite">Suis le repère blanc sur chaque roue.</output><p class="formula"><b>Tours de sortie = tours d’entrée × dents de la petite roue ÷ dents de la grande roue</b></p></div></div><div class="instruction"><div class="question-row"><strong>Q8</strong><p>Calcule les tours de la grande roue pour trois tours de la petite. Observe les sens de rotation pour t’aider. À l’entrée et à la sortie : rotation ou déplacement en ligne droite ? Justifie s’il s’agit d’une transmission ou d’une transformation du type de mouvement.</p></div></div></section>
@@ -294,34 +305,35 @@ $('launch').onclick=launchTrial;$('reset-trial').onclick=resetTrial;$('battery')
 let energyFrame=0, energyTime=0;
 const energySeconds=n=>String(n).replace('.',',')+' s';
 function drawEnergy(seconds){
- energyTime=Math.min(9,Math.max(0,Math.round(seconds*10)/10));
+ energyTime=Math.min(10,Math.max(0,Math.round(seconds*10)/10));
  $('energy-length').value=energyTime;
  $('energy-sec').textContent=energySeconds(energyTime);
  $('energy-length').setAttribute('aria-valuetext',energySeconds(energyTime));
- for(const [id,duration] of [['A',8],['B',9]]){
+ for(const [id,duration] of [['A',8],['B',10]]){
   const elapsed=Math.min(energyTime,duration);
   const height=106*(1-elapsed/duration);
   const done=elapsed>=duration;
   $('shade-'+id).setAttribute('height',height);
   $('rail-'+id).setAttribute('y',22+Math.max(0,height-5));
   $('rail-'+id).setAttribute('height',Math.min(5,height));
+  $('phase-'+id).textContent=energyTime<8?'':id==='A'?'Volet ouvert':done?'+ 2 s de marche':'Encore '+energySeconds(Math.round((10-elapsed)*10)/10);
   $('time-'+id).textContent=energySeconds(elapsed);
   $('state-'+id).textContent=done?'Moteur arrêté':elapsed===0?'Prêt à démarrer':'En marche · 12 W';
   $('led-'+id).setAttribute('fill',done?'#a1f0ce':elapsed===0?'#bed0c9':'#ffce67');
-  $('bar-'+id).style.width=Math.min(8,elapsed)/9*100+'%';
-  $('extra-'+id).style.width=Math.max(0,elapsed-8)/9*100+'%';
+  $('bar-'+id).style.width=Math.min(8,elapsed)/10*100+'%';
+  $('extra-'+id).style.width=Math.max(0,elapsed-8)/10*100+'%';
   $('run-'+id).classList.toggle('extra',elapsed>=8 && id==='B');
  }
 }
 function energyControls(){
  const t=energyTime,playing=!!energyFrame;
- $('play-energy').textContent=playing?'Pause':t===0?'Lancer les deux essais':t===9?'Rejouer les deux essais':t===8?'Voir la dernière seconde':'Continuer';
- $('energy-prompt').classList.toggle('finish',t===9);
- $('energy-prompt').textContent=t===0?'Lance les deux essais. À 8 s, la simulation fera une pause. Observe les volets et les barres d’énergie.':
- t===9?'Les deux ouvertures sont terminées. Que représente la partie hachurée de la barre B ?':
- t===8 && !playing?'Pause à 8 s. Quel volet doit encore monter ? Quelle barre va s’allonger ? Vérifie en lançant la dernière seconde.':
- t>=8?'Observe la barre qui continue de grandir entre 8 et 9 s.':
- playing?'Les moteurs tournent à la même puissance. Compare les barres d’énergie.':'Simulation en pause. Déplace le curseur ou clique sur « Continuer ».';
+ $('play-energy').textContent=playing?'Pause':t===0?'Lancer les deux essais':t===10?'Revoir de 8 à 10 s':t===8?'Voir les 2 dernières secondes':'Continuer';
+ $('energy-prompt').classList.toggle('finish',t===10);
+ $('energy-prompt').textContent=t===10?'Le moteur a tourné 2 s de plus pour B. La partie orange montre l’énergie consommée pendant ces 2 s. Combien de joules cela représente-t-il ?':
+ t===8 && !playing?'À 8 s, les deux essais ont consommé la même énergie. Dans quel essai le moteur tourne-t-il encore ?':
+ t>=8?'Observe le volet B. La partie orange montre l’énergie consommée depuis l’arrêt du moteur de A.':
+ playing?'Les deux moteurs fonctionnent à 12 W. Observe la position des volets.':
+ t===0?'Lance les deux essais. La simulation fera une pause à 8 s.':'Simulation en pause. Déplace le curseur ou clique sur « Continuer ».';
 }
 function setEnergy(seconds){
  cancelAnimationFrame(energyFrame);energyFrame=0;drawEnergy(seconds);energyControls();
@@ -330,8 +342,8 @@ $('energy-length').oninput=e=>setEnergy(Number(e.target.value));
 $('reset-energy').onclick=()=>setEnergy(0);
 $('play-energy').onclick=()=>{
  if(energyFrame){setEnergy(energyTime);return}
- if(energyTime>=9)drawEnergy(0);
- const start=performance.now(),from=energyTime,target=from<8?8:9;
+ if(energyTime>=10)drawEnergy(8);
+ const start=performance.now(),from=energyTime,target=from<8?8:10;
  function advance(now){
   const t=from+Math.max(0,now-start)/1000;
   if(t>=target){setEnergy(target);return}
