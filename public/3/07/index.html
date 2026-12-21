@@ -29,6 +29,11 @@
 #stage-2 .scene svg{max-height:249px}
 button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-offset:3px}
 @media(max-width:620px){.livebox{padding:10px}#measurements{font-size:13px}#measurements :is(th,td){padding:8px 2px}#timeline{gap:2px}.component-grid button{font-size:13px;padding:8px 4px}#stage-0 .component-detail{min-height:0}#stage-0 .component-grid{gap:5px}}
+#signal-info{margin-top:10px;font-size:17px;padding:14px 18px}
+#signal-info b{font-variant-numeric:tabular-nums;color:#d7ffae}
+#signal-info p{margin:5px 0 0}
+#light-model{background:#edf4f1}
+@media(max-width:480px){#stage-1{padding:14px}#signal-info{font-size:15px;padding:12px}}
 </style><script defer src="../../classe-calme.js?v=20261215-2"></script></head><body>
 <header><span class="brand">◈ Le labo techno</span><span class="badge">3e · Séquence 07</span></header>
 <main><section class="hero"><p class="eyebrow">OBSERVER · MESURER · EXPLIQUER</p><h1>Les chaînes d’un volet automatique</h1><p class="lead">Le volet doit s’ouvrir en 8,0 s au maximum. Comment s’arrête-t-il au bon moment ? Respecte-t-il ce délai quand la batterie est faible ?</p><div class="paper"><b>En binôme, chacun son tour aux commandes.</b> Chacun écrit ses réponses sur sa feuille de classeur ou sur sa fiche guidée.</div></section>
@@ -63,7 +68,57 @@ button:focus-visible,summary:focus-visible{outline:3px solid #246bb0;outline-off
 </section>
 <section class="stage panel" id="stage-1" hidden><span class="step">Q4 · DU CAPTEUR AU NOMBRE</span><h2>Pourquoi deux mesures peuvent-elles avoir le même code ?</h2><p>Le capteur mesure l’éclairement en lux. Pour le transmettre, on utilise un nombre entier, le <b>code</b>. Calcule les codes sur papier avant de les vérifier ici.</p>
 <div class="two equal"><div><label class="field" for="lux"><span>Éclairement du capteur</span><input id="lux" type="range" min="0" max="1000" step="1" value="0"></label><label class="field" for="lux-number"><span>Valeur précise</span><input id="lux-number" type="number" min="0" max="1000" step="1" value="0"> lux</label><p class="formula"><b>Éclairement en lux × 255 ÷ 1 000</b><br>Arrondis ensuite à l’entier le plus proche.<br>Exemple avec 500 lux : 127,5 s’arrondit à 128.</p><div class="livebox"><b>Avant l’arrondi</b><p id="lux-calc"></p><button id="plus-lux" class="secondary">Ajouter 1 lux</button></div></div>
-<div><div class="scene"><svg viewBox="0 0 420 170" role="img" aria-label="Lumière reçue par le capteur et code numérique transmis"><rect width="420" height="170" fill="#edf2e9"/><g id="sensor-rays" opacity=".05"><path d="M20 25L190 65M20 85H190M20 145L190 110" stroke="#dea729" stroke-width="17"/></g><rect x="190" y="48" width="70" height="80" rx="13" fill="#4e7064"/><circle cx="225" cy="83" r="20" fill="#a8c9c1" stroke="#284f44" stroke-width="4"/><path d="M271 85H331M321 77L332 85L321 93" stroke="#286ba0" stroke-width="4" fill="none"/><rect x="346" y="55" width="51" height="59" rx="5" fill="#305f51"/><text class="svg-small" x="181" y="150">Capteur</text><text class="svg-small" x="293" y="35">Signal numérique</text></svg></div><div class="readout" aria-live="polite"><small>Code transmis</small><strong id="sensor-code">0</strong><p>Code sans unité · 256 possibilités de 0 à 255.</p></div></div></div>
+<div><div class="scene" id="light-model">
+<svg viewBox="0 0 448 228" role="img" aria-labelledby="light-title light-desc" font-family="system-ui,sans-serif">
+<title id="light-title">Du capteur de lumière au microcontrôleur</title>
+<desc id="light-desc">Le capteur transmet un code numérique au microcontrôleur de la carte électronique. L’écran de la simulation montre le code reçu.</desc>
+<defs>
+ <linearGradient id="pcb-green" x2="1" y2="1"><stop stop-color="#237469"/><stop offset="1" stop-color="#10544e"/></linearGradient>
+ <radialGradient id="light-lens" cx=".35" cy=".28" r=".8"><stop stop-color="#ecfffb"/><stop offset=".46" stop-color="#9cc8c2"/><stop offset="1" stop-color="#447d7b"/></radialGradient>
+ <g id="pcb-hole"><circle r="6" fill="#e0c58e"/><circle r="3.3" fill="#edf4f1"/></g>
+ <g id="pcb-row" fill="#f3c471"><rect width="7" height="7" rx="1"/><rect x="13" width="7" height="7" rx="1"/><rect x="26" width="7" height="7" rx="1"/><rect x="39" width="7" height="7" rx="1"/><rect x="52" width="7" height="7" rx="1"/><rect x="65" width="7" height="7" rx="1"/></g>
+ <g id="pin-row" stroke="#d3dedc" stroke-width="4"><path d="M0 0v9m8-9v9m8-9v9m8-9v9m8-9v9"/></g>
+</defs>
+<g text-anchor="middle" fill="#193f3b" font-size="15" font-weight="650">
+ <text x="60" y="28" id="light-value" fill="#885005">0 lux</text>
+ <text x="339" y="28">Carte électronique</text>
+ <text x="78" y="196">Capteur</text><text x="78" y="214">de lumière</text>
+ <text x="319" y="213">Microcontrôleur</text>
+ <text x="183" y="78" fill="#215f90">Signal</text><text x="183" y="95" fill="#215f90">numérique</text>
+</g>
+<g id="sensor-rays" stroke="#eda91f" stroke-linecap="round" stroke-width="7" opacity=".05">
+ <path d="M12 66L65 95M10 116H67M12 166L65 137"/>
+</g>
+<rect x="63" y="76" width="63" height="80" rx="11" fill="#497368" stroke="#234b44" stroke-width="2"/>
+<circle cx="94.5" cy="116" r="24" fill="#183e3c"/><circle cx="94.5" cy="116" r="19" fill="url(#light-lens)"/>
+<circle cx="94.5" cy="116" r="19" fill="#ffd468" id="lens-glow" opacity="0"/>
+<circle cx="88" cy="109" r="5" fill="#fff" opacity=".8"/>
+<path d="M95 157V168L78 178" stroke="#355954" stroke-width="1.7" fill="none"/>
+<path d="M138 116H229M215 104L230 116L215 128" stroke="#246ca5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(240 43)">
+ <rect x="0" y="3" width="196" height="138" rx="12" fill="#113e37"/>
+ <rect width="196" height="138" rx="12" fill="url(#pcb-green)" stroke="#164942" stroke-width="2"/>
+ <g stroke="#86c7ac" stroke-width="2" fill="none" stroke-linejoin="round">
+  <path d="M12 73H46M12 63H23L32 54H51M12 83H23L32 92H50M54 54V38L41 25V16M63 51V32L54 23V16M72 51V27L81 18M72 86V110L84 122H113M54 88V108L41 121M63 87V112L76 125M83 64H93L106 51M82 75H96L108 87M161 92V108L148 121H132M172 89V112L161 123"/>
+ </g>
+ <use href="#pcb-hole" x="13" y="13"/><use href="#pcb-hole" x="183" y="13"/><use href="#pcb-hole" x="13" y="125"/><use href="#pcb-hole" x="183" y="125"/>
+ <use href="#pcb-row" x="31" y="10"/><use href="#pcb-row" x="31" y="121"/>
+ <g fill="#e7bc6c"><rect x="1" y="60" width="13" height="6"/><rect x="1" y="70" width="13" height="6"/><rect x="1" y="80" width="13" height="6"/></g>
+ <g transform="translate(63 73)">
+  <use href="#pin-row" x="-16" y="-30"/><use href="#pin-row" x="-16" y="21"/>
+  <use href="#pin-row" x="-16" y="-30" transform="rotate(90)"/><use href="#pin-row" x="-16" y="21" transform="rotate(90)"/>
+  <rect x="-23" y="-23" width="46" height="46" rx="4" fill="#172930" stroke="#071a1e" stroke-width="2"/>
+  <rect x="-18" y="-18" width="36" height="36" rx="2" fill="#293d43"/><circle cx="-13" cy="-13" r="2.3" fill="#d2dfd9"/>
+ </g>
+ <text x="143" y="39" text-anchor="middle" fill="white" font-size="14" font-weight="600">Code reçu</text>
+ <rect x="102" y="48" width="82" height="50" rx="5" fill="#0c292a" stroke="#99cfc2" stroke-width="1.5"/>
+ <text id="board-code" x="143" y="84" text-anchor="middle" fill="#d7ffae" font-family="ui-monospace,monospace" font-size="32" font-weight="700">0</text>
+ <g fill="#e9ddbd"><rect x="111" y="106" width="13" height="6" rx="1"/><rect x="131" y="106" width="13" height="6" rx="1"/></g>
+</g>
+<path d="M303 129V193H319V199" stroke="#fff" stroke-width="4" fill="none"/><path d="M303 129V193H319V199" stroke="#264943" stroke-width="1.7" fill="none"/>
+<circle cx="303" cy="129" r="3.6" stroke="#fff" stroke-width="1.5" fill="#193c38"/>
+</svg></div>
+<div class="readout" id="signal-info"><div aria-live="polite" aria-atomic="true">Le capteur transmet le code <b id="sensor-code">0</b> au microcontrôleur.</div><p>Le code est un nombre entier sans unité, de 0 à 255.</p></div></div></div>
 <div class="instruction"><div class="question-row"><strong>Q4</strong><p>Calcule sur ta feuille de classeur les codes pour <b>0, 400 et 1 000 lux</b>. Vérifie ici. Règle <b>400 lux</b>, puis clique sur « Ajouter 1 lux ». Note les deux codes. Compare les résultats avant et après l’arrondi. Que remarques-tu ?</p></div></div>
 </section>
 <section class="stage panel" id="stage-2" hidden><span class="step">Q5–Q6 · MESURER ET COMPARER</span><h2>La batterie change-t-elle le temps d’ouverture ?</h2><p><b>Avant de lancer :</b> décris sur papier comment mesurer le temps d’ouverture (Q5). Fais les essais 1, 2 et 3 avec la batterie chargée. Échangez les commandes, puis recommencez avec la batterie faible.</p><div class="two equal"><div><label class="field" for="battery"><span>État de la batterie</span><select id="battery"><option value="charged">Chargée</option><option value="weak">Faible</option></select></label><label class="field" for="trial"><span>Essai à réaliser</span><select id="trial"><option value="0">Essai 1</option><option value="1">Essai 2</option><option value="2">Essai 3</option></select></label><div class="actions"><button id="launch">Lancer l’essai</button><button id="reset-trial" class="secondary">Annuler cet essai</button></div><div class="livebox"><h3>Mesures du binôme</h3><table id="measurements" aria-label="Durées des ouvertures en secondes"><thead><tr><th>Batterie</th><th>Essai 1</th><th>Essai 2</th><th>Essai 3</th></tr></thead><tbody><tr><th scope="row">Chargée</th><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Faible</th><td>—</td><td>—</td><td>—</td></tr></tbody></table><div id="progress-text" aria-live="polite"></div><button id="next-trial" class="secondary">Essai suivant</button></div><p class="small">Chaque essai part du volet entièrement fermé. L’ouverture et le chronomètre démarrent ensemble. Le chronomètre s’arrête lorsque le volet est entièrement ouvert.</p><p class="small"><b>Affichage accéléré ×2 :</b> recopie directement le temps du compteur, sans le multiplier. Les mesures disparaissent si tu quittes ou recharges la page.</p><details><summary>Quelles conditions garder identiques ?</summary><p>Pour étudier l’effet de la batterie, utilise le même volet et le même trajet. Garde les autres réglages identiques.</p></details></div>
@@ -105,7 +160,11 @@ const height=253*(1-position);$('blind').setAttribute('height',height);$('blind-
 function moveBlind(target){cancelAnimationFrame(blindFrame);const origin=position,start=performance.now(),duration=Math.abs(target-origin)*4000;blindMoving=true;$('display-text').textContent=target?'OUVERTURE':'FERMETURE';$('blind-status').textContent=target?'Bouton Ouvrir → microcontrôleur → ordre au relais. Le moteur tourne, le tablier monte.':'Commande Fermer → microcontrôleur → ordre au relais. Le tablier descend.';drawBlind();function tick(now){const f=Math.max(0,Math.min(1,(now-start)/duration));position=origin+(target-origin)*f;drawBlind();if(f<1)blindFrame=requestAnimationFrame(tick);else{blindMoving=false;drawBlind();$('display-text').textContent=target?'OUVERT':'FERMÉ';$('blind-status').textContent=target?'Fin de course haute activée → signal au microcontrôleur → arrêt du moteur. Volet entièrement ouvert.':'Fin de course basse activée → signal au microcontrôleur → arrêt du moteur. Volet entièrement fermé.';}}blindFrame=requestAnimationFrame(tick);}
 function stopBlind(){cancelAnimationFrame(blindFrame);blindMoving=false;drawBlind();$('display-text').textContent='ARRÊT';$('blind-status').textContent='Commande Arrêter : le microcontrôleur coupe l’alimentation du moteur par le relais.';}
 $('open-blind').onclick=()=>moveBlind(1);$('close-blind').onclick=()=>moveBlind(0);$('stop-blind').onclick=stopBlind;
-function setLux(value){const n=Math.max(0,Math.min(1000,Math.round(Number(value)||0)));$('lux').value=n;$('lux-number').value=n;$('sensor-code').textContent=Math.round(n*255/1000);
+function setLux(value){const n=Math.max(0,Math.min(1000,Math.round(Number(value)||0)));$('lux').value=n;$('lux-number').value=n;const code=Math.round(n*255/1000);
+ $('sensor-code').textContent=code;
+ $('board-code').textContent=code;
+ $('light-value').textContent=n+' lux';
+ $('lens-glow').setAttribute('opacity',0.84*n/1000);
  $('lux-calc').textContent=n+' × 255 ÷ 1 000 = '+String(n*255/1000).replace('.',',');
  $('plus-lux').disabled=n>=1000;$('sensor-rays').setAttribute('opacity',.05+.95*n/1000);}
 $('plus-lux').onclick=()=>setLux(+$('lux').value+1);$('lux').oninput=e=>setLux(e.target.value);$('lux-number').oninput=e=>{if(e.target.value!=='')setLux(e.target.value);};$('lux-number').onchange=e=>setLux(e.target.value);
