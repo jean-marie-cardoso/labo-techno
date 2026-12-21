@@ -1,11 +1,110 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>4e · S10 · Les données d’une salle</title><link rel="stylesheet" href="../../atelier.css"><link rel="stylesheet" href="../../instruments.css"><link rel="stylesheet" href="../../projects.css"><link rel="stylesheet" href="../../practice.css"><style>.reviewed-step li{margin:.65em 0}.reviewed-step code{overflow-wrap:anywhere}.reviewed-step iframe{width:100%;min-height:700px;border:1px solid #bacfc6;border-radius:12px}.reviewed-step table{width:100%;border-collapse:collapse}.reviewed-step td,.reviewed-step th{padding:.4em;border:1px solid #bacfc6}svg{max-width:100%}@media(max-width:600px){.reviewed-step{padding:18px}input,select{max-width:100%}}</style><script defer src="../../classe-calme.js?v=20261215-2"></script></head><body><header><span class="brand">◈ Le labo techno</span><span class="badge">4e · Séquence 10</span></header><main><section class="hero"><p class="eyebrow">OBSERVER · EXPÉRIMENTER · EXPLIQUER</p><h1>Les données d’une salle</h1><p class="lead">Trie et filtre les mesures de la salle. Les données restent celles de la fiche.</p><figure class="object-illustration"><img src="../../illustrations/thermometer.webp" alt="Capteur de température et tableau de mesures" width="2172" height="724"><figcaption>Illustration de repérage, sans échelle.</figcaption></figure><div class="paper"><b>✎ Garde ta feuille à côté de toi.</b><span>Sur le site : manipule et observe. Sur ta feuille : relève les résultats et explique tes choix.</span></div></section><div id="experiences"></div><section class="paper-guide"><h2>Avant de terminer</h2><p>Vérifie les numéros des questions, les unités et les résultats de tes essais. Compare ensuite avec la correction.</p></section><button id="restart" class="secondary">Recommencer les manipulations</button></main><footer><p>Aucun résultat personnel enregistré ou envoyé.</p><span>4e · S10 · Technologie 2026–2027</span></footer><script>window.course={"id": "4e-10", "grade": "4e", "number": 10, "title": "Les données d’une salle", "intro": "Trie et filtre les mesures de la salle. Les données restent celles de la fiche.", "paper": ["Q5 : Télécharge mesures.csv sur le site. Ouvre-le dans le tableur avec le séparateur point-virgule. Ajoute la colonne « chaud » avec SI, puis trie une copie par température croissante. Enregistre les deux fichiers.", "Q6 : Complète : le capteur mesure…, le programme compare…, l’afficheur indique… . Une seule mesure permet-elle de connaître la température partout dans la salle ? Explique."], "widgets": [{"type": "data", "title": "Q2–Q3 · Trier et filtrer les relevés", "rows": [["08:00", 19, false], ["09:00", 22, true], ["10:00", 26, true], ["11:00", 25, true], ["12:00", 28, false]], "question": 2, "prompt": "Q2 : complète « chaud » sur papier si température > 25 °C. Q3 : calcule sur toutes les lignes, puis filtre « Présence vraie »."}], "scratch": null, "source": "4eme/10 Sequence 10 - Les données d’une salle/01_Fiche_eleve_et_revision_4S10.docx", "route": "4/10/", "panelOrder": []};window.instruments=[];</script><script src="../../models.js"></script><script src="../../projects.js"></script><script src="../../atelier.js"></script><script src="../../instruments.js"></script><script src="../../instruments-more.js"></script><script src="../../sequence-order.js"></script><script src="../../practice.js"></script><script>(()=>{const main=document.querySelector('main');const root=document.getElementById('experiences');
-const blocks=["<section class=\"panel reviewed-step\" data-question=\"1\"><span class=\"step\">SUR TA FICHE · Q1</span><h2>Q1 · Lire les colonnes</h2><p>Une ligne contient un relevé. Les titres des colonnes sont les descripteurs. Recopie la ligne de 10 h, puis classe les colonnes : texte horaire, nombre, booléen (vrai/faux).</p></section>", "<section class=\"panel reviewed-step\" data-question=\"4\"><span class=\"step\">SUR TA FICHE · Q4</span><h2>Q4 · Un graphique lisible</h2><p>Axe horizontal : heure. Axe vertical : température en °C. Place les cinq relevés, relie les points dans l’ordre des heures et décris une évolution observée.</p></section>", "<section class=\"panel reviewed-step\" data-question=\"5\"><span class=\"step\">SUR TA FICHE · Q5</span><h2>Q5 · Le même tableau dans ton tableur</h2><p><a class=\"button\" href=\"data:text/csv;charset=utf-8,Heure%3BTemperature%3BPresence%0A08%3A00%3B19%3Bfaux%0A09%3A00%3B22%3Bvrai%0A10%3A00%3B26%3Bvrai%0A11%3A00%3B25%3Bvrai%0A12%3A00%3B28%3Bfaux%0A\" download=\"mesures.csv\">Télécharger mesures.csv</a></p><ol><li>Ouvre le fichier. Choisis le séparateur point-virgule pour obtenir trois colonnes.</li><li>Ajoute en D1 le titre « chaud ». En D2, saisis <code>=SI(B2&gt;25;\"chaud\";\"normal\")</code>. Recopie la formule jusqu’à D6.</li><li>Conserve le CSV de départ. Enregistre une copie modifiable, puis trie les lignes complètes par température croissante.</li></ol><p>Crée un dossier <b>4S10_Nom</b> : Sources pour le CSV, Travail pour la copie modifiable, Resultats pour le graphique. Ferme puis retrouve tes fichiers.</p></section>", "<section class=\"panel reviewed-step\" data-question=\"6\"><span class=\"step\">SUR TA FICHE · Q6</span><h2>Q6 · De la mesure au message</h2><p>Complète sur ta feuille : le capteur mesure…, le programme compare…, l’afficheur indique… . Explique pourquoi une seule mesure ne décrit pas toute la salle.</p></section>"];for(const text of blocks){const t=document.createElement('template');t.innerHTML=text;root.append(t.content);}
-for(const panel of root.querySelectorAll(':scope>.panel')){if(!panel.dataset.question){const m=panel.querySelector('h2')?.textContent.match(/Q(\d+)/);panel.dataset.question=m?m[1]:1;}}
-for(const panel of document.querySelectorAll('.instrument-panel')){const m=panel.querySelector('h2')?.textContent.match(/Q(\d+)/);panel.dataset.question=m?m[1]:4;root.append(panel);}
-[...root.children].sort((a,b)=>Number(a.dataset.question||1)-Number(b.dataset.question||1)).forEach(e=>root.append(e));
-document.querySelectorAll('.instrument-intro,.tools-intro').forEach(e=>e.remove());
-for(const p of document.querySelectorAll('p')){if(p.textContent.startsWith('Choisis tes réglages, fais les essais'))p.closest('section')?.remove();}
-const v=document.getElementById('add-voyant');if(v)v.onchange=()=>document.getElementById('addon-name').textContent=v.checked?'Voyant connecté':'Voyant absent';
-const c=document.getElementById('add-case-led');if(c)c.onchange=()=>{document.getElementById('case-led').setAttribute('fill',c.checked?'#df9b32':'#bdc8c8');document.getElementById('case-state').textContent=c.checked?'Voyant ajouté : il pourra afficher la décision du microcontrôleur.':'Voyant absent.';};
-window.addEventListener('message',e=>{if(e.data?.type!=='tool-height'||!Number.isFinite(e.data.height))return;for(const f of document.querySelectorAll('iframe.integrated-tool'))if(f.contentWindow===e.source)f.style.height=Math.min(6000,e.data.height)+'px';});
-})();</script><script></script><script>document.querySelectorAll('#experiences .step').forEach((e)=>{if(/^MANIPULATION/i.test(e.textContent)){e.textContent='MANIPULATION '+String([...document.querySelectorAll("#experiences .step")].filter(x=>/^MANIPULATION/i.test(x.textContent)).indexOf(e)+1).padStart(2,'0');}});</script></body></html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>4e · S10 · Les données d’une salle</title><link rel="stylesheet" href="../../atelier.css"><style>
+main{padding-top:0}header{padding-bottom:12px}.hero{padding:0;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+.hero img{width:100%;border-radius:12px}.lead{font-size:19px;margin:6px 0}h1{font-size:clamp(29px,4vw,42px);margin:7px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}nav a,.download{font-weight:700;text-decoration:none;background:#176a5e;color:white;border-radius:8px;padding:9px 14px;font-size:16px}
+a:focus-visible,summary:focus-visible{outline:3px solid #ba5c12;outline-offset:3px}
+nav a:hover,.download:hover{background:#104f47}.panel{margin:16px 0;padding:24px;scroll-margin-top:12px}
+.panel h2{margin:6px 0 12px;font-size:23px}h3{margin:12px 0 4px;font-size:18px}p{margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:start}.grid>*{min-width:0}
+th,td{padding:8px;font-size:16px;text-align:center}td button{margin:0;padding:4px 12px}
+td button[aria-pressed=false],.hours button[aria-pressed=false]{background:#e2eee9;color:#154e47}
+.chosen td{background:#fff1d9}.observation{margin:12px 0 0;padding:10px 14px;font-size:16px}
+.caption{font-size:15px;color:#425e56}.rule{color:#8f4206;font-weight:bold}
+select{max-width:100%;font:inherit;border:1px solid #88a099;background:white;color:#153e37;padding:8px;border-radius:6px}
+label{display:flex;flex-direction:column;gap:4px;font-size:16px;font-weight:650}.grid .controls{align-items:end;gap:8px}
+ol{margin:6px 0;padding-left:22px}li{margin:6px 0}li::marker{font-weight:bold;color:#14665b}
+details{margin:10px 0;background:#f2f6ee;padding:10px 14px;border-radius:8px}summary{cursor:pointer;font-weight:700;color:#115e55}
+code{font:600 .94em ui-monospace,monospace;overflow-wrap:anywhere}code.formula{display:block;color:#154e47;background:#f0f5ef;padding:10px;margin:8px 0}
+.download{display:inline-block;margin:7px 0}.hours{display:flex;gap:5px}.hours button{flex:1;min-width:0;font-size:15px;padding:7px 0;margin:0}
+#plot{margin:0;overflow:hidden}#plot text{font-size:18px}#plot .point{font-weight:bold;fill:#853700}
+#plot .tick{font-size:16px}.sheet th,.sheet td{font-size:15px;padding:5px}.sheet .active{border:3px solid #137466;background:#eff9f7}
+@media(max-width:780px){.hero,.grid{grid-template-columns:1fr;gap:12px}.hero img{display:none}.panel{padding:15px}main,header{padding-inline:13px}body{font-size:16px}.lead{font-size:17px}td,th{font-size:14px;padding:6px 3px}nav a{font-size:14px;padding:6px 9px}.sheet th,.sheet td{padding:4px 2px;font-size:13px}.panel h2{font-size:20px}td button{padding:4px 7px;font-size:15px}.badge{white-space:normal}.hours button{font-size:14px}}
+</style><script defer src="../../classe-calme.js?v=20261215-2"></script></head>
+<body><header><span class="brand">◈ Le labo techno</span><span class="badge">4e · Séquence 10</span></header>
+<main><section class="hero"><div><h1>Les données d’une salle</h1>
+<p class="lead">À quelle heure fait-il plus de 25 °C alors que la salle est occupée ?</p>
+<p class="caption">Réponds sur ta feuille de classeur ou sur ta fiche guidée. Pour Q5, utilise ton tableur.</p></div>
+<img src="../../illustrations/thermometer.webp" alt="Un capteur relève la température près de la fenêtre. L’ordinateur affiche les mesures."></section>
+<nav aria-label="Aller à la question"><a href="#q1">Q1–Q2 · Relevés</a><a href="#q3">Q3 · Filtre</a><a href="#q4">Q4 · Courbe</a><a href="#q5">Q5 · Tableur</a><a href="#q6">Q6 · Conclusion</a></nav>
+<div id="experiences">
+<section class="panel" id="q1"><span class="step">Q1 ET Q2 · LIRE LES RELEVÉS</span>
+<h2>Que nous dit une ligne du tableau ?</h2>
+<div class="grid"><div><p class="caption">Clique sur une heure pour lire le relevé.</p><div id="read"></div><output id="reading" class="observation" aria-live="polite"></output></div>
+<div><h3>Q1 · Repère la ligne de 10 h</h3><p>Recopie les trois titres et les cinq lignes, sauf si tu as la fiche guidée. Entoure la ligne de 10 h. Indique le type de chaque colonne.</p>
+<details><summary>Descripteur, nombre, booléen…</summary><p>Un <b>descripteur</b> est un titre de colonne. Ici, on lit l’heure comme un texte au format 08:00. Un <b>nombre</b> permet de calculer. Un <b>booléen</b> vaut vrai ou faux.</p><p>Pour la présence, « vrai » signifie que quelqu’un est dans la salle.</p></details>
+<h3>Q2 · Quel message afficher ?</h3>
+<p>Ajoute la colonne <b>Message</b> pour les cinq relevés. Sur la fiche guidée, complète la colonne déjà tracée.</p>
+<p>Écris « chaud » si la température <span class="rule">dépasse 25 °C</span>, sinon « normal ». Justifie ton choix pour 11 h.</p></div></div></section>
+<section class="panel" id="q3"><span class="step">Q3 · CALCULER ET FILTRER</span><h2>Quand la salle est-elle occupée et trop chaude ?</h2>
+<div class="grid"><div><ol><li>Choisis <b>Toutes</b>. Calcule la moyenne des cinq températures. Note aussi le minimum et le maximum, en °C.</li><li>Choisis <b>Présence vraie</b>. Note les heures qui restent.</li><li>À quelle heure la salle est-elle occupée avec plus de 25 °C ? Justifie avec la température et la présence.</li></ol>
+<details><summary>Comment calculer la moyenne ?</summary><p>Additionne les cinq températures. Divise la somme par cinq. Fais ce calcul avant de filtrer.</p></details>
+</div><div><div class="controls"><label>Afficher les lignes<select id="filter"><option value="all">Toutes</option><option value="yes">Présence vraie</option><option value="no">Présence fausse</option></select></label>
+<label>Ordre de lecture<select id="order"><option value="time">Heure</option><option value="temp">Température croissante</option></select></label></div>
+<p class="caption" id="count" aria-live="polite"></p><div id="result"></div><button id="clear" class="secondary">Rétablir les cinq relevés</button></div></div>
+<p class="observation">Filtrer masque des lignes. Trier déplace les lignes entières. Dans les deux cas, chaque température reste avec son heure et sa présence.</p></section>
+<section class="panel" id="q4"><span class="step">Q4 · TRACER SUR PAPIER</span><h2>La température monte-t-elle toute la matinée ?</h2>
+<div class="grid"><div><p>Reprends les <b>cinq relevés dans l’ordre des heures</b>, même si tu as utilisé un filtre.</p>
+<ol><li>Donne un titre au graphique. Si tu as la fiche guidée, utilise la grille et passe au point 3.</li><li>Trace les axes. À l’horizontale, espace les heures de 8 h à 12 h régulièrement. À la verticale, gradue la température de 18 à 30 °C, de 1 en 1.</li><li>Place les cinq points sur ta feuille. Relie-les dans l’ordre des heures.</li></ol>
+<p>Entre quelles heures la température baisse-t-elle ? De combien de degrés ?</p></div>
+<div><div class="hours" id="hours" aria-label="Heure du point à placer"></div>
+<svg id="plot" viewBox="0 0 432 324" role="img"></svg>
+<p class="caption">Choisis une heure. Les traits en pointillés montrent où placer ce point sur ta feuille.</p></div></div></section>
+<section class="panel" id="q5"><span class="step">Q5 · DANS TON TABLEUR</span><h2>Comment obtenir les messages automatiquement ?</h2>
+<div class="grid"><div><h3>1. Garde le fichier de départ</h3><p>Crée un dossier <b>4S10_Nom</b> avec ton nom. Télécharge ce fichier et range-le dans le dossier.</p>
+<a class="download" id="csv" download="mesures_4S10.csv">Télécharger mesures_4S10.csv</a>
+<p>Ouvre-le dans le tableur. Choisis le séparateur <b>point-virgule</b>. Tu dois voir trois colonnes. Si tout est dans A, recommence l’import.</p>
+<h3>2. Crée la copie de travail</h3><p>Utilise <b>Enregistrer sous</b>. Nomme la copie <b>Analyse_Nom</b> et choisis le format du tableur (.ods ou .xlsx). Garde le CSV intact.</p></div>
+<div><h3>3. Calcule les cinq messages</h3><p>En D1, écris <b>Message</b>. En D2, saisis cette formule dans ton tableur en français.</p>
+<code class="formula">=SI(B2&gt;25;"chaud";"normal")</code>
+<table class="sheet" aria-label="Repérer la cellule D2"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th>1</th><td>heure</td><td>temperature_C</td><td>presence</td><td>Message</td></tr><tr><th>2</th><td>08:00</td><td>19</td><td>faux</td><td class="active">à remplir</td></tr></tbody></table>
+<p>Valide. Tire le petit carré en bas à droite de D2 jusqu’à D6. Compare les messages avec Q2.</p>
+<details><summary>Que fait la formule SI ?</summary><p>Elle teste la température de la même ligne. Si B2 dépasse 25, elle affiche « chaud ». Dans les autres cas, elle affiche « normal ». En D3, la formule teste B3.</p></details></div></div>
+<h3>4. Trie en gardant les lignes entières</h3>
+<p>Sélectionne <b>A1 à D6</b>. Signale au tableur que la première ligne contient les titres. Trie par la colonne B, de la plus petite à la plus grande température.</p>
+<p class="observation">Note les cinq heures dans leur nouvel ordre. Vérifie que 11 h reste associé à 25 °C. Explique à ton binôme ce que teste la formule et pourquoi 25 °C donne ce message. Enregistre, ferme et retrouve les deux fichiers.</p></section>
+<section class="panel" id="q6"><span class="step">Q6 · EXPLIQUER</span><h2>À midi, fait-il 28 °C partout dans la salle ?</h2>
+<p>Le capteur est près de la fenêtre. Pour le relevé de midi, réponds en trois étapes. Que mesure le capteur ? À quel seuil le programme compare-t-il la mesure ? Quel message apparaît ?</p>
+<p>Peut-on en déduire la température près de la porte ? Propose une mesure pour le vérifier.</p></section>
+</div><button id="restart" class="secondary">Recommencer les manipulations</button></main>
+<footer>4e · S10 · <a href="https://jmtechno.fr/410">jmtechno.fr/410</a> · Réponses sur papier et dans ton tableur.</footer>
+<script>window.course={"id": "4e-10", "grade": "4e", "number": 10, "title": "Les données d’une salle", "intro": "À quelle heure la salle est-elle occupée et trop chaude ?", "paper": ["Q1 à Q4 et Q6 sur papier.", "Q5 dans le tableur."], "widgets": [], "scratch": null, "source": "4eme/10 - 4S10 - Les données d’une salle/01_Fiche_eleve_et_revision_4S10.docx", "route": "4/10/", "panelOrder": [], "rows": [["08:00", 19, false], ["09:00", 22, true], ["10:00", 26, true], ["11:00", 25, true], ["12:00", 28, false]]};
+const rows=window.course.rows;
+const byId=id=>document.getElementById(id);
+function readings(list,interactive=false){
+ return '<table><thead><tr><th>Heure</th><th>Température (°C)</th><th>Présence</th></tr></thead><tbody>'+list.map(([h,t,p],i)=>
+ '<tr><td>'+(interactive?'<button aria-pressed="false" data-hour="'+i+'">'+h+'</button>':h)+'</td><td>'+t+'</td><td>'+(p?'vrai':'faux')+'</td></tr>').join('')+'</tbody></table>';
+}
+byId('read').innerHTML=readings(rows,true);
+function selectReading(i){
+ const [h,t,p]=rows[i];
+ document.querySelectorAll('[data-hour]').forEach((el,k)=>{el.setAttribute('aria-pressed',i===k);el.closest('tr').classList.toggle('chosen',i===k)});
+ byId('reading').textContent='À '+Number(h.slice(0,2))+' h, le capteur mesure '+t+' °C. '+(p?'La salle est occupée.':'La salle est vide.');
+}
+document.querySelectorAll('[data-hour]').forEach((el,i)=>el.onclick=()=>selectReading(i));
+function filterRows(){
+ const f=byId('filter').value;
+ const visible=rows.filter(r=>f==='all'||r[2]===(f==='yes'));
+ if(byId('order').value==='temp')visible.sort((a,b)=>a[1]-b[1]);
+ byId('count').textContent=visible.length+' relevés visibles sur 5';
+ byId('result').innerHTML=readings(visible);
+}
+byId('filter').onchange=byId('order').onchange=filterRows;
+function clearFilters(){byId('filter').value='all';byId('order').value='time';filterRows()}
+byId('clear').onclick=clearFilters;
+const x=i=>58+i*82,y=t=>274-(t-18)*19;
+const svg=byId('plot');
+function point(i){
+ let g='<text x="12" y="26">Température (°C)</text>';
+ for(let n=18;n<=30;n++)g+='<path stroke="#c3d6d3" d="M58 '+y(n)+'H395"/><text class="tick" x="30" y="'+(y(n)+5)+'">'+n+'</text>';
+ rows.forEach((r,j)=>{g+='<path stroke="#c3d6d3" d="M'+x(j)+' 46V274"/><text text-anchor="middle" x="'+x(j)+'" y="299">'+(8+j)+' h</text>'});
+ const px=x(i),py=y(rows[i][1]);
+ g+='<path fill="none" stroke="#284b48" stroke-width="2" d="M58 42V274H402"/><path stroke="#a74608" fill="none" stroke-dasharray="5 4" stroke-width="2" d="M58 '+py+'H'+px+'V274"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="#b65208"/><text class="point" x="'+(px+(i===4?-62:10))+'" y="'+(py-10)+'">'+rows[i][1]+' °C</text><text class="tick" x="340" y="322">Heure</text>';
+ svg.innerHTML=g;svg.setAttribute('aria-label',rows[i][0]+' – '+rows[i][1]+' °C');
+ document.querySelectorAll('#hours button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+}
+rows.forEach((r,i)=>{const b=document.createElement('button');b.textContent=(8+i)+' h';b.onclick=()=>point(i);byId('hours').append(b)});
+byId('csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent('heure;temperature_C;presence\n'+rows.map(([h,t,p])=>[h,t,p?'vrai':'faux'].join(';')).join('\n')+'\n');
+function reset(){selectReading(0);clearFilters();point(0);document.querySelectorAll('details').forEach(d=>d.open=false)}
+byId('restart').onclick=()=>{reset();byId('q1').scrollIntoView()};
+reset();
+</script></body></html>
