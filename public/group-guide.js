@@ -10,6 +10,11 @@ function render(){
  card.append(make('p','Séance '+n+' sur '+data.sessions.length,'eyebrow'),make('h2',s.title),make('p',s.goal,'goal'));
  const layout=make('div',null,'layout'),ol=make('ol',null,'actions');s.actions.forEach(t=>ol.append(make('li',t)));
  const proof=make('aside',null,'proof');proof.append(make('h3','À montrer au professeur'),make('p',s.proof));layout.append(ol,proof);card.append(layout);
+ if(s.check){
+ const check=make('details');check.append(make('summary','Chacun son tour · vérification orale'),make('p',s.check));
+ const duo=location.pathname.includes('/exposes/');
+ check.append(make('p',duo?'Une personne explique, l’autre vérifie avec le support. Inversez les rôles.':'Une personne manipule, une autre vérifie. À quatre, les deux autres relèvent le résultat et l’expliquent. Changez de rôle au prochain essai.','muted'));
+ card.append(check);}
  const details=make('details');details.append(make('summary','Besoin d’aide ?'),make('p',s.hint));card.append(details);
  if(data.topics&&n===1){const d=make('details');d.append(make('summary','Les sujets au choix'));const t=make('div',null,'topics');data.topics.forEach(x=>t.append(make('span',x)));d.append(t);card.append(d);}
  if(s.tool){
